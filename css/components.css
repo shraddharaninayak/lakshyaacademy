@@ -4619,21 +4619,18 @@
    ========================================================================== */
 .directors-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  gap: 2.5rem;
   align-items: stretch;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
   .directors-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .directors-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 420px);
+    gap: 1.75rem;
   }
 }
 

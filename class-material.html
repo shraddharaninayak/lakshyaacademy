@@ -9,6 +9,269 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ========================================================================
+       CLASS NOTES SECTION REDESIGN
+       ======================================================================== */
+    .class-note-card {
+      background: #FFFDF9;
+      border: 1px solid rgba(139, 30, 30, 0.12);
+      border-radius: 20px;
+      padding: 1.6rem 1.4rem 1.4rem;
+      box-shadow: 0 10px 30px rgba(15, 30, 54, 0.04);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .class-note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 30, 54, 0.09);
+    }
+    .class-note-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      min-height: 40px;
+    }
+    .class-note-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: #FFF5F3;
+      color: #8B1E1E;
+      border: 1px solid rgba(139, 30, 30, 0.2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      position: relative;
+      z-index: 2;
+    }
+    .class-note-badge svg {
+      color: #8B1E1E;
+      flex-shrink: 0;
+    }
+    .class-note-corner-illust {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: clamp(52px, 5.5vw, 68px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.22;
+      color: #8B1E1E;
+    }
+    .class-note-title {
+      color: #0F1E36;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0.85rem 0 0;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 2;
+    }
+    .class-note-title-bar {
+      width: 38px;
+      height: 3px;
+      background: #8B1E1E;
+      border-radius: 2px;
+      margin: 0.65rem 0 0.85rem;
+    }
+    .class-note-desc {
+      color: #4B5563;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 0 0 1.25rem;
+      min-height: 3.5rem;
+    }
+    .class-note-books-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      align-items: end;
+      margin: auto 0 1.35rem;
+      padding: 0.25rem 0.25rem 0;
+    }
+    .class-note-book-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .class-note-book-cover-link {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .class-note-book-cover-link:hover {
+      transform: translateY(-5px);
+    }
+    .class-note-book-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.09));
+      transition: filter 0.25s ease;
+    }
+    .class-note-book-cover-link:hover .class-note-book-img {
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+    }
+    .class-note-edition-pill {
+      margin-top: 0.65rem;
+      background: #1E293B;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.32rem 0.85rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+    .class-note-book-col:hover .class-note-edition-pill {
+      background: #8B1E1E;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(139, 30, 30, 0.35);
+    }
+    .class-note-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+    .class-note-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 9999px;
+      background: #8B1E1E;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: clamp(0.74rem, 1.05vw, 0.82rem);
+      font-weight: 700;
+      text-align: center;
+      padding: 0.65rem 0.45rem;
+      box-shadow: 0 3px 10px rgba(139, 30, 30, 0.18);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .class-note-pill-btn:hover {
+      background: #731717;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(139, 30, 30, 0.28);
+      color: #ffffff !important;
+    }
+    /* Pending / Ready slot styles for other subjects */
+    .class-note-placeholder-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      align-items: stretch;
+      margin: auto 0 1.35rem;
+      padding: 0.25rem 0.25rem 0;
+    }
+    .class-note-placeholder-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .class-note-placeholder-box {
+      width: 100%;
+      height: 155px;
+      background: #F8FAFC;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem 0.5rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .class-note-card:hover .class-note-placeholder-box {
+      border-color: #94A3B8;
+      background: #F1F5F9;
+    }
+    .class-note-placeholder-icon {
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .class-note-placeholder-txt {
+      font-size: 0.74rem;
+      color: #64748B;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .class-note-actions-pending {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .class-note-status-badge {
+      font-size: 0.78rem;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .class-note-btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #EDF2F7;
+      color: #718096;
+      border-radius: 9999px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: not-allowed;
+      user-select: none;
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 992px) {
+      .class-note-desc {
+        min-height: auto;
+      }
+    }
+    @media (max-width: 480px) {
+      .class-note-card {
+        padding: 1.35rem 1.15rem 1.25rem;
+      }
+      .class-note-title {
+        font-size: 1.3rem;
+      }
+      .class-note-pill-btn {
+        padding: 0.6rem 0.35rem;
+        font-size: 0.72rem;
+        gap: 0.3rem;
+      }
+      .class-note-edition-pill {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.65rem;
+      }
+    }
+  </style>
 </head>
 <body class="study-page">
 
@@ -35,7 +298,7 @@
                 </a>
                 <ul class="nav-dropdown">
                   <li><a href="course-rajyaseva" class="dropdown-link">Rajyaseva Examination</a></li>
-                  <li><a href="course-combine" class="dropdown-link">Combine Group B (PSI/STI/ASO)</a></li>
+                  <li><a href="course-combine" class="dropdown-link">Combine Group B &amp; C (PSI/STI/ASO)</a></li>
                   <li><a href="course-psi" class="dropdown-link">PSI Mains &amp; Physical</a></li>
                   <li><a href="course-sti" class="dropdown-link">Sales Tax Inspector (STI)</a></li>
                   <li><a href="course-aso" class="dropdown-link">ASO Mains Examination</a></li>
@@ -58,11 +321,11 @@
                 Study Material <span class="nav-arrow">∨</span>
               </a>
               <ul class="nav-dropdown">
-                <li><a href="study-material#school-books" class="dropdown-link">School books</a></li>
+                <li><a href="study-material#school-books" class="dropdown-link">School Books</a></li>
                 <li><a href="study-material#ncert" class="dropdown-link">NCERT</a></li>
-                <li><a href="study-material#yojna" class="dropdown-link">Yojna</a></li>
+                <li><a href="study-material#yojna" class="dropdown-link">Yojana</a></li>
                 <li><a href="study-material#kurukshetra" class="dropdown-link">Kurukshetra</a></li>
-                <li><a href="study-material#lok-rajya" class="dropdown-link">Lok Rajya</a></li>
+                <li><a href="study-material#lok-rajya" class="dropdown-link">Lokrajya</a></li>
                 <li><a href="study-material#pyq" class="dropdown-link">Previous Year Question Papers</a></li>
                 <li><a href="study-material#syllabus" class="dropdown-link">Syllabus</a></li>
               </ul>
@@ -113,7 +376,7 @@
           <li><a href="javascript:void(0);" class="menu-item-link menu-item-link--courses" role="button" aria-expanded="true"><span>03. Courses</span> <span class="drawer-arrow">∨</span></a></li>
           <li class="main-menu__subitems">
             <a href="course-rajyaseva" class="main-menu__sublink">• Rajyaseva Examination</a>
-            <a href="course-combine" class="main-menu__sublink">• Combine Group B (PSI/STI/ASO)</a>
+            <a href="course-combine" class="main-menu__sublink">• Combine Group B &amp; C (PSI/STI/ASO)</a>
             <a href="course-psi" class="main-menu__sublink">• PSI Mains &amp; Physical</a>
             <a href="course-sti" class="main-menu__sublink">• Sales Tax Inspector (STI)</a>
             <a href="course-aso" class="main-menu__sublink">• ASO Mains Examination</a>
@@ -128,11 +391,11 @@
           </li>
           <li><a href="study-material" class="menu-item-link"><span>05. Study Material</span> <span>→</span></a></li>
           <li class="main-menu__subitems">
-            <a href="study-material#school-books" class="main-menu__sublink">• School books</a>
+            <a href="study-material#school-books" class="main-menu__sublink">• School Books</a>
             <a href="study-material#ncert" class="main-menu__sublink">• NCERT</a>
-            <a href="study-material#yojna" class="main-menu__sublink">• Yojna</a>
+            <a href="study-material#yojna" class="main-menu__sublink">• Yojana</a>
             <a href="study-material#kurukshetra" class="main-menu__sublink">• Kurukshetra</a>
-            <a href="study-material#lok-rajya" class="main-menu__sublink">• Lok Rajya</a>
+            <a href="study-material#lok-rajya" class="main-menu__sublink">• Lokrajya</a>
             <a href="study-material#pyq" class="main-menu__sublink">• Previous Year Question Papers</a>
             <a href="study-material#syllabus" class="main-menu__sublink">• Syllabus</a>
           </li>
@@ -220,12 +483,25 @@
       <div class="section section--large">
 
         <!-- Header -->
-        <div class="section-header" style="text-align: center; margin-bottom: 3.5rem;">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
           <span class="txt-uppercase-cap" style="color: var(--color-gold);">Classroom Archives</span>
           <h2 class="h3" style="color: var(--color-slate); margin-top: 0.5rem;">Lakshya Academy Class Material &amp; Resources</h2>
           <p class="lead" style="max-width: 720px; margin: 0.75rem auto 0; font-size: 1rem; color: var(--color-text-muted);">
             Explore our subjectwise class notes, monthly academy current affairs magazines, and diagnostic test series modules.
           </p>
+        </div>
+
+        <!-- Quick Section Navigation Pills -->
+        <div class="class-material-nav" style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3.5rem;">
+          <a href="#class-notes" class="btn btn--small btn--burgundy" style="border-radius: 999px; padding: 0.55rem 1.4rem; font-weight: 600;">
+            <span class="btn__txt"><span class="btn__txt-inner" data-txt="Class Notes">Class Notes</span></span>
+          </a>
+          <a href="#class-magazine" class="btn btn--small btn--gold" style="border-radius: 999px; padding: 0.55rem 1.4rem; font-weight: 600;">
+            <span class="btn__txt"><span class="btn__txt-inner" data-txt="Class Magazine">Class Magazine</span></span>
+          </a>
+          <a href="#test-series" class="btn btn--small" style="border-radius: 999px; padding: 0.55rem 1.4rem; font-weight: 600; background: var(--color-slate); color: #fff;">
+            <span class="btn__txt"><span class="btn__txt-inner" data-txt="Test Series">Test Series</span></span>
+          </a>
         </div>
 
         <!-- 1. CLASS NOTES SECTION -->
@@ -240,51 +516,252 @@
 
           <div class="grid grid-3" style="gap: 2rem;">
             
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-primary-burgundy); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Polity &amp; Governance
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Indian Constitution &amp; Maharashtra Governance</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Master notes covering constitutional articles, landmark Supreme Court &amp; High Court judgments, statutory commissions, and Maharashtra state administrative framework.
+            <!-- CARD 1: Biology -->
+            <article class="class-note-card">
+              <div class="class-note-card-top">
+                <span class="class-note-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Class Notes">Class Notes</span>
+                </span>
+                <svg class="class-note-corner-illust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12A10 10 0 0 1 12 2z"></path>
+                  <path d="M12 6c-3 3-3 7 0 10 3-3 3-7 0-10z"></path>
+                  <line x1="12" y1="2" x2="12" y2="22"></line>
+                </svg>
+              </div>
+
+              <h3 class="class-note-title"><span data-txt="Biology">Biology</span></h3>
+              <div class="class-note-title-bar"></div>
+
+              <p class="class-note-desc">
+                <span data-txt="Comprehensive classroom master notes covering botany, zoology, human physiology, cytology, and ecology for MPSC exams.">Comprehensive classroom master notes covering botany, zoology, human physiology, cytology, and ecology for MPSC exams.</span>
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">GS Paper II Focus</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20would%20like%20to%20request%20access%20to%20Polity%20Class%20Notes." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Notes">Request Notes</span></span>
+
+              <div class="class-note-books-showcase">
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Biology%20English.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Biology English Edition PDF" aria-label="Open Biology English Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-bio-en.png" alt="Biology English Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Biology%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Biology Marathi Edition PDF" aria-label="Open Biology Marathi Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-bio-mr.png" alt="Biology Marathi Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="class-note-actions">
+                <a href="assets/pdf/Biology%20English.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/Biology%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-primary-burgundy); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                History &amp; Culture
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Modern Indian History &amp; Social Reformers of Maharashtra</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Analytical notes detailing the freedom movement, non-Brahmin movement, Dalit emancipation leaders, and social reform movements in 19th and 20th century Maharashtra.
+            <!-- CARD 2: Disaster Management -->
+            <article class="class-note-card">
+              <div class="class-note-card-top">
+                <span class="class-note-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Class Notes">Class Notes</span>
+                </span>
+                <svg class="class-note-corner-illust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+
+              <h3 class="class-note-title"><span data-txt="Disaster Management">Disaster Management</span></h3>
+              <div class="class-note-title-bar"></div>
+
+              <p class="class-note-desc">
+                <span data-txt="Comprehensive analytical digests on disaster mitigation, NDMA guidelines, vulnerability mapping, and environmental hazards.">Comprehensive analytical digests on disaster mitigation, NDMA guidelines, vulnerability mapping, and environmental hazards.</span>
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">GS Paper I Focus</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20would%20like%20to%20request%20access%20to%20History%20Class%20Notes." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Notes">Request Notes</span></span>
+
+              <div class="class-note-books-showcase">
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Disaster%20managment%20Eng.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Disaster Management English Edition PDF" aria-label="Open Disaster Management English Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-dm-en.png" alt="Disaster Management English Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Disaster%20manageent%20marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Disaster Management Marathi Edition PDF" aria-label="Open Disaster Management Marathi Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-dm-mr.png" alt="Disaster Management Marathi Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="class-note-actions">
+                <a href="assets/pdf/Disaster%20managment%20Eng.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/Disaster%20manageent%20marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-primary-burgundy); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Geography &amp; Agri
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Geography of Maharashtra &amp; Agricultural Economics</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Physical, human, and economic geography of Maharashtra including river systems, soil types, cropping patterns, and regional development boards.
+            <!-- CARD 3: English Grammar & Vocabulary -->
+            <article class="class-note-card">
+              <div class="class-note-card-top">
+                <span class="class-note-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Class Notes">Class Notes</span>
+                </span>
+                <svg class="class-note-corner-illust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+
+              <h3 class="class-note-title"><span data-txt="English Grammar & Vocabulary">English Grammar &amp; Vocabulary</span></h3>
+              <div class="class-note-title-bar"></div>
+
+              <p class="class-note-desc">
+                <span data-txt="Comprehensive study material covering English grammar rules, vocabulary, and language skills for competitive examinations.">Comprehensive study material covering English grammar rules, vocabulary, and language skills for competitive examinations.</span>
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">GS Paper I Focus</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20would%20like%20to%20request%20access%20to%20Geography%20Class%20Notes." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Notes">Request Notes</span></span>
+
+              <div class="class-note-books-showcase" style="grid-template-columns: 1fr; max-width: 175px; margin: auto auto 1.35rem;">
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/English%20Grammer%20%26%20Vocabulary.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open English Grammar &amp; Vocabulary PDF" aria-label="Open English Grammar &amp; Vocabulary PDF">
+                    <img src="assets/img/class-material/class-notes-book-eng-vocab.png" alt="English Grammar and Vocabulary Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="class-note-actions" style="grid-template-columns: 1fr;">
+                <a href="assets/pdf/English%20Grammer%20%26%20Vocabulary.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn" style="width: 100%;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View PDF">View PDF</span>
                 </a>
+              </div>
+            </article>
+
+            <!-- CARD 4: Ethics -->
+            <article class="class-note-card">
+              <div class="class-note-card-top">
+                <span class="class-note-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Class Notes">Class Notes</span>
+                </span>
+                <svg class="class-note-corner-illust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18"></path>
+                  <rect x="6" y="8" width="12" height="5" rx="1"></rect>
+                  <line x1="6" y1="8" x2="3" y2="14"></line>
+                  <line x1="18" y1="8" x2="21" y2="14"></line>
+                  <path d="M2 14h2M20 14h2"></path>
+                </svg>
+              </div>
+
+              <h3 class="class-note-title"><span data-txt="Ethics">Ethics</span></h3>
+              <div class="class-note-title-bar"></div>
+
+              <p class="class-note-desc">
+                <span data-txt="Study material covering ethical principles, integrity, aptitude, values, and ethics-related topics for competitive examinations.">Study material covering ethical principles, integrity, aptitude, values, and ethics-related topics for competitive examinations.</span>
+              </p>
+
+              <div class="class-note-books-showcase">
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Ethics%20English.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Ethics English Edition PDF" aria-label="Open Ethics English Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-ethics-en.png" alt="Ethics English Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/Ethics%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open Ethics Marathi Edition PDF" aria-label="Open Ethics Marathi Edition PDF">
+                    <img src="assets/img/class-material/class-notes-book-ethics-mr.png" alt="Ethics Marathi Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="class-note-actions">
+                <a href="assets/pdf/Ethics%20English.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/Ethics%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CARD 5: General Science -->
+            <article class="class-note-card">
+              <div class="class-note-card-top">
+                <span class="class-note-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Class Notes">Class Notes</span>
+                </span>
+                <svg class="class-note-corner-illust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+              </div>
+
+              <h3 class="class-note-title"><span data-txt="General Science PYQ">General Science PYQ</span></h3>
+              <div class="class-note-title-bar"></div>
+
+              <p class="class-note-desc">
+                <span data-txt="Core physical and chemical sciences compendium covering fundamental concepts, everyday applications, and technology blueprints.">Core physical and chemical sciences compendium covering fundamental concepts, everyday applications, and technology blueprints.</span>
+              </p>
+
+              <div class="class-note-books-showcase">
+                <div class="class-note-book-col">
+                  <a href="assets/pdf/General%20Science%20English%20PYQ.pdf" target="_blank" rel="noopener noreferrer" class="class-note-book-cover-link" title="Open General Science English PYQ PDF" aria-label="Open General Science English PYQ PDF">
+                    <img src="assets/img/class-material/class-notes-book-sci-pyq-en.png" alt="General Science PYQ English Edition Class Notes" class="class-note-book-img" loading="lazy">
+                  </a>
+                  <div class="class-note-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="class-note-book-col">
+                  <div class="class-note-book-cover-link" style="cursor: default;" title="Marathi Edition Coming Soon">
+                    <img src="assets/img/class-material/class-notes-book-sci-pyq-mr.png" alt="General Science PYQ Marathi Edition Class Notes (Coming Soon)" class="class-note-book-img" loading="lazy" style="opacity: 0.9;">
+                  </div>
+                  <div class="class-note-edition-pill" style="background: #64748B;">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="class-note-actions">
+                <a href="assets/pdf/General%20Science%20English%20PYQ.pdf" target="_blank" rel="noopener noreferrer" class="class-note-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <span class="class-note-btn-disabled" style="width: 100%; border-radius: 9999px; font-size: clamp(0.74rem, 1.05vw, 0.82rem); padding: 0.65rem 0.45rem; justify-content: center; display: inline-flex; align-items: center; gap: 0.4rem;" title="Marathi Edition Coming Soon">
+                  <span data-txt="Coming Soon">Coming Soon</span>
+                </span>
               </div>
             </article>
 
@@ -313,8 +790,8 @@
               </p>
               <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Marathi &amp; English</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20want%20to%20get%20the%20Monthly%20Current%20Affairs%20Magazine." target="_blank" class="btn btn--small btn--gold">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Get Magazine">Get Magazine</span></span>
+                <a href="assets/docs/magazine-current-affairs-monthly.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--gold">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Read Magazine (PDF)">Read Magazine (PDF)</span></span>
                 </a>
               </div>
             </article>
@@ -329,8 +806,8 @@
               </p>
               <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Annual Digest</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20the%20State%20Budget%20Special%20Magazine." target="_blank" class="btn btn--small btn--gold">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Issue">Request Issue</span></span>
+                <a href="assets/docs/magazine-budget-economic-survey.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--gold">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Read Issue (PDF)">Read Issue (PDF)</span></span>
                 </a>
               </div>
             </article>
@@ -374,8 +851,8 @@
               </p>
               <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Weekly Schedule</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20am%20interested%20in%20the%20MPSC%20Prelims%20Test%20Series." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Join Test Series">Join Test Series</span></span>
+                <a href="assets/docs/test-series-prelims-omr.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
                 </a>
               </div>
             </article>
@@ -390,8 +867,8 @@
               </p>
               <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Mentors Evaluated</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20I%20want%20to%20enroll%20in%20Mains%20Answer%20Writing%20Program." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Enroll Now">Enroll Now</span></span>
+                <a href="assets/docs/test-series-mains-answer-writing.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Evaluation Model (PDF)">View Evaluation Model (PDF)</span></span>
                 </a>
               </div>
             </article>
@@ -431,7 +908,7 @@
           </div>
 
           <div class="form-alt__body">
-            <form class="js-whatsapp-form">
+            <form class="js-material-download-form" id="material-request-form">
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
                 <div class="form-group">
                   <label class="form-label" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-slate);">Your Full Name *</label>
@@ -439,7 +916,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-slate);">Mobile / WhatsApp Number *</label>
+                  <label class="form-label" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-slate);">Mobile Contact Number *</label>
                   <input type="tel" name="phone" class="form-control" placeholder="e.g. 9876543210" required>
                 </div>
               </div>
@@ -449,7 +926,7 @@
                   <label class="form-label" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-slate);">Target Examination Program *</label>
                   <select name="course" class="form-select" required>
                     <option value="Rajyaseva Examination (MPSC State Services)">MPSC Rajyaseva (State Services Class I &amp; II)</option>
-                    <option value="MPSC Combine Group B (PSI / STI / ASO)">MPSC Combine Group B (PSI / STI / ASO Joint)</option>
+                    <option value="MPSC Combine Group B &amp; C (PSI / STI / ASO)">MPSC Combine Group B &amp; C (PSI / STI / ASO Joint)</option>
                     <option value="PSI Mains & Physical Coaching">PSI Mains &amp; 100M Ground Physical</option>
                     <option value="Sales Tax Inspector (STI) Mains">Sales Tax Inspector (STI) Mains</option>
                     <option value="ASO Mains Examination">ASO Mains Examination (Secretariat)</option>
@@ -468,8 +945,10 @@
                 </div>
               </div>
 
+              <div id="material-form-feedback" style="display: none; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600;"></div>
+
               <button type="submit" class="btn btn--regular btn--burgundy btn--full">
-                <span class="btn__txt"><span class="btn__txt-inner" data-txt="Submit &amp; Connect on WhatsApp">Submit &amp; Connect on WhatsApp</span></span>
+                <span class="btn__txt"><span class="btn__txt-inner" data-txt="Submit &amp; Access Material">Submit &amp; Access Material</span></span>
               </button>
             </form>
           </div>
@@ -745,8 +1224,78 @@
   </div>
 
   <script src="js/animations.js"></script>
-    <script src="js/translations.js"></script>
+  <script src="js/translations.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.querySelector('.js-material-download-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameInput = form.querySelector('[name="name"]');
+        var phoneInput = form.querySelector('[name="phone"]');
+        var courseInput = form.querySelector('[name="course"]');
+        var matInput = form.querySelector('[name="material_type"]');
+        var feedback = document.getElementById('material-form-feedback');
+
+        var name = nameInput ? nameInput.value.trim() : '';
+        var phone = phoneInput ? phoneInput.value.trim() : '';
+        var course = courseInput ? courseInput.value : '';
+        var mat = matInput ? matInput.value : '';
+
+        if (!name || name.length < 2) {
+          if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = '#FEE2E2';
+            feedback.style.color = '#991B1B';
+            feedback.textContent = 'Please enter your full name.';
+          }
+          return;
+        }
+
+        var phoneDigits = phone.replace(/[^0-9]/g, '');
+        if (phoneDigits.length < 10) {
+          if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.background = '#FEE2E2';
+            feedback.style.color = '#991B1B';
+            feedback.textContent = 'Please enter a valid 10-digit mobile number.';
+          }
+          return;
+        }
+
+        // Save lead to localStorage
+        try {
+          var leads = JSON.parse(localStorage.getItem('lakshya_enquiries') || '[]');
+          leads.unshift({
+            id: 'mat_' + Date.now(),
+            timestamp: new Date().toISOString(),
+            name: name,
+            phone: phoneDigits,
+            course: course,
+            materialType: mat
+          });
+          localStorage.setItem('lakshya_enquiries', JSON.stringify(leads.slice(0, 50)));
+        } catch (err) {}
+
+        var targetDoc = 'assets/docs/class-notes-polity-governance.pdf';
+        if (mat && mat.indexOf('Magazine') !== -1) {
+          targetDoc = 'assets/docs/magazine-current-affairs-monthly.pdf';
+        } else if (mat && mat.indexOf('Test Series') !== -1) {
+          targetDoc = 'assets/docs/test-series-prelims-omr.pdf';
+        }
+
+        if (feedback) {
+          feedback.style.display = 'block';
+          feedback.style.background = '#DCFCE7';
+          feedback.style.color = '#166534';
+          feedback.innerHTML = '✓ Request registered! Opening your resource PDF...<br><a href="' + targetDoc + '" target="_blank" rel="noopener noreferrer" style="color: #15803D; font-weight: 700; text-decoration: underline; margin-top: 0.35rem; display: inline-block;">Click here if your document did not open automatically</a>';
+        }
+
+        window.open(targetDoc, '_blank');
+      });
+    });
+  </script>
 </body>
 </html>

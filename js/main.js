@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDirectorModals();
   initNavbarDropdowns();
   initCourseTabs();
+  initStudyMaterialRouting();
 });
 
 /* --------------------------------------------------------------------------
@@ -473,25 +474,66 @@ function initSmoothAnchorScroll() {
     const elementPosition = target.getBoundingClientRect().top;
     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
     window.scrollTo({
-      top: offsetPosition,
+      top: Math.max(0, offsetPosition),
       behavior: 'smooth'
     });
   };
 
-  document.querySelectorAll('a[href^="#"]:not([href="#"]):not([href^="#popover"])').forEach(anchor => {
+  document.querySelectorAll('a[href*="#"]:not([href="#"]):not([href^="#popover"])').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        scrollToTarget(target);
+      const rawHref = this.getAttribute('href') || '';
+      if (!rawHref.includes('#')) return;
+      const parts = rawHref.split('#');
+      const pathPart = parts[0];
+      const hashPart = parts[1];
+      if (!hashPart) return;
+
+      const currentPath = window.location.pathname.replace(/\.html$/, '').replace(/^\//, '');
+      const targetPath = pathPart.replace(/\.html$/, '').replace(/^\//, '');
+
+      // Check if target is on current page
+      const isCurrent = pathPart === '' || targetPath === currentPath || window.location.pathname.endsWith(pathPart);
+      if (isCurrent) {
+        // If on study-material and target is a study category, let study router handle it
+        if ((window.location.pathname.includes('study-material') || document.getElementById('study-content-top')) &&
+            ['school-books', 'ncert', 'yojna', 'yojana', 'kurukshetra', 'lok-rajya', 'lokrajya', 'pyq', 'syllabus'].includes(hashPart.toLowerCase())) {
+          return;
+        }
+
+        const target = document.getElementById(hashPart);
+        if (target) {
+          e.preventDefault();
+          try {
+            window.history.pushState(null, '', '#' + hashPart);
+          } catch(err) {
+            window.location.hash = hashPart;
+          }
+          scrollToTarget(target);
+
+          // Close mobile menu drawer if open
+          const drawer = document.querySelector('.main-menu');
+          const overlay = document.querySelector('.main-menu__overlay');
+          if (drawer && drawer.classList.contains('is-active')) {
+            drawer.classList.remove('is-active');
+            if (overlay) overlay.classList.remove('is-active');
+            document.body.style.overflow = '';
+          }
+
+          // Close active dropdowns
+          document.querySelectorAll('.has-dropdown.is-active').forEach(function(d) {
+            d.classList.remove('is-active');
+            const t = d.querySelector(':scope > .nav-link-subtle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          });
+        }
       }
     });
   });
 
   const handleInitialHash = () => {
     if (window.location.hash && window.location.hash !== '#') {
-      const target = document.querySelector(window.location.hash);
+      const hashId = window.location.hash.replace(/^#/, '');
+      const target = document.getElementById(hashId);
       if (target) {
         setTimeout(() => {
           scrollToTarget(target);
@@ -999,6 +1041,164 @@ function initCourseTabs() {
       } catch (err) {
         // Invalid selector, ignore
       }
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   16. STUDY MATERIAL CATEGORY ISOLATION & ROUTING ENGINE
+   -------------------------------------------------------------------------- */
+function initStudyMaterialRouting() {
+  const isStudyPage = window.location.pathname.includes('study-material') || document.getElementById('study-content-top') !== null;
+  if (!isStudyPage) return;
+
+  const blocks = document.querySelectorAll('.material-section-block');
+  if (!blocks.length) return;
+
+  const CATEGORY_MAP = {
+    'school-books': 'school-books',
+    'schoolbooks': 'school-books',
+    'school': 'school-books',
+    'ncert': 'ncert',
+    'yojna': 'yojna',
+    'yojana': 'yojna',
+    'kurukshetra': 'kurukshetra',
+    'lok-rajya': 'lok-rajya',
+    'lokrajya': 'lok-rajya',
+    'pyq': 'pyq',
+    'pyqs': 'pyq',
+    'previous-year-question-papers': 'pyq',
+    'syllabus': 'syllabus'
+  };
+
+  const VALID_CATEGORIES = ['school-books', 'ncert', 'yojna', 'kurukshetra', 'lok-rajya', 'pyq', 'syllabus'];
+
+  function getActiveCategory() {
+    const rawHash = (window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
+    if (rawHash && CATEGORY_MAP[rawHash]) {
+      return CATEGORY_MAP[rawHash];
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const cat = (params.get('category') || '').toLowerCase().trim();
+      if (cat && CATEGORY_MAP[cat]) return CATEGORY_MAP[cat];
+    } catch(e) {}
+    return 'school-books';
+  }
+
+  function applyCategory(catId, shouldScroll) {
+    if (!VALID_CATEGORIES.includes(catId)) catId = 'school-books';
+
+    // 1. Show ONLY target section block, hide all others
+    blocks.forEach(function(block) {
+      if (block.id === catId) {
+        block.classList.add('is-active');
+        block.style.display = 'block';
+      } else {
+        block.classList.remove('is-active');
+        block.style.display = 'none';
+      }
+    });
+
+    // 2. Update category tab buttons
+    const tabs = document.querySelectorAll('.study-filter-btn');
+    tabs.forEach(function(btn) {
+      const filter = btn.getAttribute('data-study-filter');
+      if (filter === catId) {
+        btn.classList.add('is-active', 'btn--burgundy');
+        btn.classList.remove('btn--gold');
+        btn.setAttribute('aria-selected', 'true');
+      } else {
+        btn.classList.remove('is-active', 'btn--burgundy');
+        btn.classList.add('btn--gold');
+        btn.setAttribute('aria-selected', 'false');
+      }
+    });
+
+    // 3. Scroll to category content if requested
+    if (shouldScroll) {
+      const targetEl = document.getElementById(catId) || document.getElementById('study-content-top');
+      if (targetEl) {
+        const headerOffset = 90;
+        const elementPos = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        window.scrollTo({
+          top: Math.max(0, elementPos),
+          behavior: 'smooth'
+        });
+      }
+    }
+  }
+
+  // Initial execution
+  applyCategory(getActiveCategory(), false);
+
+  // Hash change event listener
+  window.addEventListener('hashchange', function() {
+    applyCategory(getActiveCategory(), true);
+  });
+
+  // Intercept dropdown & sublink clicks for study-material
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const rawHref = link.getAttribute('href') || '';
+    if (rawHref.includes('#')) {
+      const parts = rawHref.split('#');
+      const targetPath = parts[0].replace(/\.html$/, '').replace(/^\//, '');
+      const targetHash = parts[1].toLowerCase().trim();
+
+      const isCurrentPage = (
+        targetPath === '' ||
+        targetPath === 'study-material' ||
+        window.location.pathname.includes('study-material')
+      );
+
+      if (isCurrentPage && CATEGORY_MAP[targetHash]) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const canonicalCat = CATEGORY_MAP[targetHash];
+        try {
+          window.history.pushState(null, '', '#' + canonicalCat);
+        } catch(err) {
+          window.location.hash = canonicalCat;
+        }
+        applyCategory(canonicalCat, true);
+
+        // Close mobile drawer if open
+        const drawer = document.querySelector('.main-menu');
+        const overlay = document.querySelector('.main-menu__overlay');
+        if (drawer && drawer.classList.contains('is-active')) {
+          drawer.classList.remove('is-active');
+          if (overlay) overlay.classList.remove('is-active');
+          document.body.style.overflow = '';
+        }
+
+        // Close desktop dropdowns
+        document.querySelectorAll('.has-dropdown.is-active').forEach(function(d) {
+          d.classList.remove('is-active');
+          const t = d.querySelector(':scope > .nav-link-subtle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+  }, true);
+
+  // Tab button click listener
+  document.addEventListener('click', function(e) {
+    const tabBtn = e.target.closest('.study-filter-btn');
+    if (!tabBtn) return;
+    e.preventDefault();
+
+    const catId = tabBtn.getAttribute('data-study-filter');
+    if (catId && VALID_CATEGORIES.includes(catId)) {
+      try {
+        window.history.pushState(null, '', '#' + catId);
+      } catch(err) {
+        window.location.hash = catId;
+      }
+      applyCategory(catId, true);
     }
   });
 }

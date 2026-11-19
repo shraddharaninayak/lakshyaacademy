@@ -9,6 +9,252 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* Study Material Single Section View Isolation Engine */
+    .material-section-block {
+      display: none;
+    }
+    .material-section-block.is-active {
+      display: block;
+      animation: fadeInStudySection 0.3s ease;
+    }
+    @keyframes fadeInStudySection {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Navigation Tabs */
+    .study-category-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+    }
+    .study-filter-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .study-filter-btn.btn--gold {
+      background: #C59A58;
+      color: #1A202C;
+    }
+    .study-filter-btn.btn--gold:hover {
+      background: #B38644;
+      transform: translateY(-1px);
+    }
+    .study-filter-btn.is-active,
+    .study-filter-btn.btn--burgundy {
+      background: #8B1E1E !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(139, 30, 30, 0.25);
+    }
+    @media (max-width: 640px) {
+      .study-category-nav {
+        gap: 0.45rem;
+      }
+      .study-filter-btn {
+        font-size: 0.75rem;
+        padding: 0.45rem 0.75rem;
+      }
+    }
+
+    /* ============================================================
+       NCERT 3-Card Complete Visual Redesign (Reference Match)
+       ============================================================ */
+    .ncert-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 1.65rem 1.45rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(15, 30, 54, 0.05), 0 1px 4px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .ncert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 30, 54, 0.09);
+    }
+    .ncert-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      min-height: 44px;
+    }
+    .ncert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: #FFF5F3;
+      color: #8B1E1E;
+      border: 1px solid rgba(139, 30, 30, 0.2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      position: relative;
+      z-index: 2;
+    }
+    .ncert-badge svg {
+      color: #8B1E1E;
+      flex-shrink: 0;
+    }
+    .ncert-corner-illust {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: clamp(68px, 7.5vw, 84px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.95;
+    }
+    .ncert-title {
+      color: #0F1E36;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0.85rem 0 0;
+      letter-spacing: -0.01em;
+      max-width: calc(100% - 92px);
+      position: relative;
+      z-index: 2;
+    }
+    .ncert-title-bar {
+      width: 38px;
+      height: 3px;
+      background: #8B1E1E;
+      border-radius: 2px;
+      margin: 0.65rem 0 0.85rem;
+    }
+    .ncert-desc {
+      color: #4B5563;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 0 0 1.25rem;
+      min-height: 3.8rem;
+    }
+    .ncert-books-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      align-items: end;
+      margin: auto 0 1.35rem;
+      padding: 0.25rem 0.25rem 0;
+    }
+    .ncert-book-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .ncert-book-cover-link {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .ncert-book-cover-link:hover {
+      transform: translateY(-5px);
+    }
+    .ncert-book-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.09));
+      transition: filter 0.25s ease;
+    }
+    .ncert-book-cover-link:hover .ncert-book-img {
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+    }
+    .ncert-edition-pill {
+      margin-top: 0.65rem;
+      background: #1E293B;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.32rem 0.85rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+    .ncert-book-col:hover .ncert-edition-pill {
+      background: #8B1E1E;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(139, 30, 30, 0.35);
+    }
+    .ncert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+    .ncert-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 9999px;
+      background: #8B1E1E;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: clamp(0.74rem, 1.05vw, 0.82rem);
+      font-weight: 700;
+      text-align: center;
+      padding: 0.65rem 0.45rem;
+      box-shadow: 0 3px 10px rgba(139, 30, 30, 0.18);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .ncert-pill-btn:hover {
+      background: #731717;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(139, 30, 30, 0.28);
+      color: #ffffff !important;
+    }
+    @media (max-width: 992px) {
+      .ncert-desc {
+        min-height: auto;
+      }
+    }
+    @media (max-width: 480px) {
+      .ncert-card {
+        padding: 1.35rem 1.15rem 1.25rem;
+      }
+      .ncert-title {
+        font-size: 1.3rem;
+      }
+      .ncert-pill-btn {
+        padding: 0.6rem 0.35rem;
+        font-size: 0.72rem;
+        gap: 0.3rem;
+      }
+      .ncert-edition-pill {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.65rem;
+      }
+    }
+  </style>
 </head>
 <body class="study-page">
 
@@ -58,11 +304,11 @@
                 Study Material <span class="nav-arrow">∨</span>
               </a>
               <ul class="nav-dropdown">
-                <li><a href="study-material#school-books" class="dropdown-link">School books</a></li>
+                <li><a href="study-material#school-books" class="dropdown-link">School Books</a></li>
                 <li><a href="study-material#ncert" class="dropdown-link">NCERT</a></li>
-                <li><a href="study-material#yojna" class="dropdown-link">Yojna</a></li>
+                <li><a href="study-material#yojna" class="dropdown-link">Yojana</a></li>
                 <li><a href="study-material#kurukshetra" class="dropdown-link">Kurukshetra</a></li>
-                <li><a href="study-material#lok-rajya" class="dropdown-link">Lok Rajya</a></li>
+                <li><a href="study-material#lok-rajya" class="dropdown-link">Lokrajya</a></li>
                 <li><a href="study-material#pyq" class="dropdown-link">Previous Year Question Papers</a></li>
                 <li><a href="study-material#syllabus" class="dropdown-link">Syllabus</a></li>
               </ul>
@@ -128,11 +374,11 @@
           </li>
           <li><a href="study-material" class="menu-item-link" style="color: var(--color-gold);"><span>05. Study Material</span> <span>→</span></a></li>
           <li class="main-menu__subitems">
-            <a href="study-material#school-books" class="main-menu__sublink">• School books</a>
+            <a href="study-material#school-books" class="main-menu__sublink">• School Books</a>
             <a href="study-material#ncert" class="main-menu__sublink">• NCERT</a>
-            <a href="study-material#yojna" class="main-menu__sublink">• Yojna</a>
+            <a href="study-material#yojna" class="main-menu__sublink">• Yojana</a>
             <a href="study-material#kurukshetra" class="main-menu__sublink">• Kurukshetra</a>
-            <a href="study-material#lok-rajya" class="main-menu__sublink">• Lok Rajya</a>
+            <a href="study-material#lok-rajya" class="main-menu__sublink">• Lokrajya</a>
             <a href="study-material#pyq" class="main-menu__sublink">• Previous Year Question Papers</a>
             <a href="study-material#syllabus" class="main-menu__sublink">• Syllabus</a>
           </li>
@@ -216,20 +462,31 @@
     <!-- ========================================================================
          7 STUDY MATERIAL SECTIONS
          ======================================================================== -->
-    <section class="section-pillars pv-large bg-colorway-dark-beige">
+    <section class="section-pillars pv-large bg-colorway-dark-beige" id="study-content-top" style="scroll-margin-top: 100px;">
       <div class="section section--large">
 
         <!-- Header -->
-        <div class="section-header" style="text-align: center; margin-bottom: 3.5rem;">
+        <div class="section-header" style="text-align: center; margin-bottom: 2.5rem;">
           <span class="txt-uppercase-cap" style="color: var(--color-gold);">Reference Repository</span>
           <h2 class="h3" style="color: var(--color-slate); margin-top: 0.5rem;">Study Material &amp; Examination Blueprint Archives</h2>
           <p class="lead" style="max-width: 720px; margin: 0.75rem auto 0; font-size: 1rem; color: var(--color-text-muted);">
             Access standard textbooks, NCERT summaries, official government periodicals, previous question papers, and comprehensive examination patterns.
           </p>
+
+          <!-- Category Selector Tabs -->
+          <div class="study-category-nav" role="tablist" aria-label="Study Material Categories">
+            <button type="button" class="btn btn--small study-filter-btn btn--burgundy is-active" data-study-filter="school-books" role="tab" aria-selected="true">School Books</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="ncert" role="tab" aria-selected="false">NCERT</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="yojna" role="tab" aria-selected="false">Yojana</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="kurukshetra" role="tab" aria-selected="false">Kurukshetra</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="lok-rajya" role="tab" aria-selected="false">Lokrajya</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="pyq" role="tab" aria-selected="false">Previous Year Question Papers</button>
+            <button type="button" class="btn btn--small study-filter-btn btn--gold" data-study-filter="syllabus" role="tab" aria-selected="false">Syllabus</button>
+          </div>
         </div>
 
         <!-- 1. SCHOOL BOOKS SECTION -->
-        <div class="material-section-block" id="school-books" style="scroll-margin-top: 110px; margin-bottom: 4rem;">
+        <div class="material-section-block is-active" id="school-books" style="scroll-margin-top: 110px; margin-bottom: 4rem;">
           <div style="border-left: 4px solid var(--color-gold); padding-left: 1.25rem; margin-bottom: 1.75rem;">
             <span class="txt-uppercase-cap" style="color: var(--color-gold);">Section 01</span>
             <h2 class="h3" style="color: var(--color-slate); margin-top: 0.25rem;">School Books (State Board)</h2>
@@ -298,49 +555,199 @@
           </div>
 
           <div class="grid grid-3" style="gap: 2rem;">
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-primary-burgundy); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Polity &amp; Economy
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">NCERT Polity &amp; Economic Development Compendium</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+            <!-- CARD 1: NCERT Political Science -->
+            <article class="ncert-card">
+              <div class="ncert-card-top">
+                <span class="ncert-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Core Foundation">Core Foundation</span>
+                </span>
+                <img src="assets/img/study-material/ncert-illust-parliament.png" alt="" class="ncert-corner-illust" aria-hidden="true" loading="lazy">
+              </div>
+
+              <h3 class="ncert-title">NCERT<br>Political Science</h3>
+              <div class="ncert-title-bar"></div>
+
+              <p class="ncert-desc">
                 Concise summaries of NCERT Class 9th-12th Political Theory, Indian Constitution at Work, and Indian Economic Development.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Core Foundation</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20NCERT%20study%20materials." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request NCERT">Request NCERT</span></span>
+
+              <div class="ncert-books-showcase">
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20Political%20Science.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT Political Science English Edition PDF" aria-label="Open NCERT Political Science English Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-pol-en.png" alt="NCERT Political Science English Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20Political%20Science%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT Political Science Marathi Edition PDF" aria-label="Open NCERT Political Science Marathi Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-pol-mr.png" alt="NCERT Political Science Marathi Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ncert-actions">
+                <a href="assets/pdf/NCERT%20Political%20Science.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/NCERT%20Political%20Science%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-primary-burgundy); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Geography &amp; Science
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">NCERT Physical Geography &amp; Environment Summaries</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+            <!-- CARD 2: NCERT Geography -->
+            <article class="ncert-card">
+              <div class="ncert-card-top">
+                <span class="ncert-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Core Foundation">Core Foundation</span>
+                </span>
+                <img src="assets/img/study-material/ncert-illust-mountains.png" alt="" class="ncert-corner-illust" aria-hidden="true" loading="lazy">
+              </div>
+
+              <h3 class="ncert-title">NCERT<br>Geography</h3>
+              <div class="ncert-title-bar"></div>
+
+              <p class="ncert-desc">
                 Chapterwise digests from NCERT Class 11th Fundamentals of Physical Geography and Class 12th India People &amp; Economy.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Core Foundation</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20NCERT%20Geography%20digests." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request NCERT">Request NCERT</span></span>
+
+              <div class="ncert-books-showcase">
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20GEOGRAPHY%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT Geography English Edition PDF" aria-label="Open NCERT Geography English Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-geo-en.png" alt="NCERT Geography English Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20Geography%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT Geography Marathi Edition PDF" aria-label="Open NCERT Geography Marathi Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-geo-mr.png" alt="NCERT Geography Marathi Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ncert-actions">
+                <a href="assets/pdf/NCERT%20GEOGRAPHY%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/NCERT%20Geography%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: #E2E8F0; color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Chapter MCQs
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">NCERT Topicwise MCQ Practice Bank</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Topic-by-topic objective multiple choice practice questions mapped to NCERT textbook chapters.
+            <!-- CARD 3: NCERT World History -->
+            <article class="ncert-card">
+              <div class="ncert-card-top">
+                <span class="ncert-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Core Foundation">Core Foundation</span>
+                </span>
+                <img src="assets/img/study-material/ncert-illust-globe.png" alt="" class="ncert-corner-illust" aria-hidden="true" loading="lazy">
+              </div>
+
+              <h3 class="ncert-title">NCERT<br>World History</h3>
+              <div class="ncert-title-bar"></div>
+
+              <p class="ncert-desc">
+                Study material covering important events, historical developments, revolutions, and movements in world history.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-muted); font-weight: 600;">Status: Coming Soon</span>
-                <span class="btn btn--small" style="background: #EDF2F7; color: #718096; cursor: not-allowed; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Coming Soon</span>
+
+              <div class="ncert-books-showcase">
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/World%20History%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT World History English Edition PDF" aria-label="Open NCERT World History English Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-wh-en.png" alt="NCERT World History English Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/World%20History%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT World History Marathi Edition PDF" aria-label="Open NCERT World History Marathi Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-wh-mr.png" alt="NCERT World History Marathi Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ncert-actions">
+                <a href="assets/pdf/World%20History%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/World%20History%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CARD 4: NCERT History -->
+            <article class="ncert-card">
+              <div class="ncert-card-top">
+                <span class="ncert-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span data-txt="Core Foundation">Core Foundation</span>
+                </span>
+                <img src="assets/img/study-material/ncert-illust-history.png" alt="" class="ncert-corner-illust" aria-hidden="true" loading="lazy">
+              </div>
+
+              <h3 class="ncert-title">NCERT<br>History</h3>
+              <div class="ncert-title-bar"></div>
+
+              <p class="ncert-desc">
+                Comprehensive history study material covering important historical events, periods and developments.
+              </p>
+
+              <div class="ncert-books-showcase">
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20History%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT History English Edition PDF" aria-label="Open NCERT History English Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-hist-en.png" alt="NCERT History English Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="English Edition">English Edition</span>
+                  </div>
+                </div>
+
+                <div class="ncert-book-col">
+                  <a href="assets/pdf/NCERT%20History%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-book-cover-link" title="Open NCERT History Marathi Edition PDF" aria-label="Open NCERT History Marathi Edition PDF">
+                    <img src="assets/img/study-material/ncert-book-hist-mr.png" alt="NCERT History Marathi Edition" class="ncert-book-img" loading="lazy">
+                  </a>
+                  <div class="ncert-edition-pill">
+                    <span data-txt="Marathi Edition">Marathi Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ncert-actions">
+                <a href="assets/pdf/NCERT%20History%20English.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View English PDF">View English PDF</span>
+                </a>
+                <a href="assets/pdf/NCERT%20History%20Marathi.pdf" target="_blank" rel="noopener noreferrer" class="ncert-pill-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span data-txt="View Marathi PDF">View Marathi PDF</span>
+                </a>
               </div>
             </article>
           </div>
@@ -795,6 +1202,172 @@
 
       </div>
     </section>
+
+    <!-- ========================================================================
+         STUDY MATERIAL CATEGORY ISOLATION & ROUTING ENGINE
+         ======================================================================== -->
+    <script>
+      (function() {
+        const CATEGORY_MAP = {
+          'school-books': 'school-books',
+          'schoolbooks': 'school-books',
+          'school': 'school-books',
+          'ncert': 'ncert',
+          'yojna': 'yojna',
+          'yojana': 'yojna',
+          'kurukshetra': 'kurukshetra',
+          'lok-rajya': 'lok-rajya',
+          'lokrajya': 'lok-rajya',
+          'pyq': 'pyq',
+          'pyqs': 'pyq',
+          'previous-year-question-papers': 'pyq',
+          'syllabus': 'syllabus'
+        };
+
+        const VALID_CATEGORIES = ['school-books', 'ncert', 'yojna', 'kurukshetra', 'lok-rajya', 'pyq', 'syllabus'];
+
+        function getActiveCategory() {
+          const rawHash = (window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
+          if (rawHash && CATEGORY_MAP[rawHash]) {
+            return CATEGORY_MAP[rawHash];
+          }
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const cat = (params.get('category') || '').toLowerCase().trim();
+            if (cat && CATEGORY_MAP[cat]) return CATEGORY_MAP[cat];
+          } catch(e) {}
+          return 'school-books';
+        }
+
+        function applyCategory(catId, shouldScroll) {
+          if (!VALID_CATEGORIES.includes(catId)) catId = 'school-books';
+
+          // 1. Show ONLY target section block, hide all others
+          const blocks = document.querySelectorAll('.material-section-block');
+          blocks.forEach(function(block) {
+            if (block.id === catId) {
+              block.classList.add('is-active');
+              block.style.display = 'block';
+            } else {
+              block.classList.remove('is-active');
+              block.style.display = 'none';
+            }
+          });
+
+          // 2. Update category tab buttons
+          const tabs = document.querySelectorAll('.study-filter-btn');
+          tabs.forEach(function(btn) {
+            const filter = btn.getAttribute('data-study-filter');
+            if (filter === catId) {
+              btn.classList.add('is-active', 'btn--burgundy');
+              btn.classList.remove('btn--gold');
+              btn.setAttribute('aria-selected', 'true');
+            } else {
+              btn.classList.remove('is-active', 'btn--burgundy');
+              btn.classList.add('btn--gold');
+              btn.setAttribute('aria-selected', 'false');
+            }
+          });
+
+          // 3. Scroll to category content if requested
+          if (shouldScroll) {
+            const targetEl = document.getElementById(catId) || document.getElementById('study-content-top');
+            if (targetEl) {
+              const headerOffset = 90;
+              const elementPos = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+              window.scrollTo({
+                top: Math.max(0, elementPos),
+                behavior: 'smooth'
+              });
+            }
+          }
+        }
+
+        // Apply immediately
+        applyCategory(getActiveCategory(), false);
+
+        // Listen for hash changes
+        window.addEventListener('hashchange', function() {
+          applyCategory(getActiveCategory(), true);
+        });
+
+        // Intercept dropdown & sublink clicks for study-material
+        document.addEventListener('click', function(e) {
+          const link = e.target.closest('a');
+          if (!link) return;
+
+          const rawHref = link.getAttribute('href') || '';
+          if (rawHref.includes('#')) {
+            const parts = rawHref.split('#');
+            const targetPath = parts[0].replace(/\.html$/, '').replace(/^\//, '');
+            const targetHash = parts[1].toLowerCase().trim();
+
+            const isCurrentPage = (
+              targetPath === '' ||
+              targetPath === 'study-material' ||
+              window.location.pathname.includes('study-material')
+            );
+
+            if (isCurrentPage && CATEGORY_MAP[targetHash]) {
+              e.preventDefault();
+              e.stopPropagation();
+
+              const canonicalCat = CATEGORY_MAP[targetHash];
+              try {
+                window.history.pushState(null, '', '#' + canonicalCat);
+              } catch(err) {
+                window.location.hash = canonicalCat;
+              }
+              applyCategory(canonicalCat, true);
+
+              // Close mobile drawer if open
+              const drawer = document.querySelector('.main-menu');
+              const overlay = document.querySelector('.main-menu__overlay');
+              if (drawer && drawer.classList.contains('is-active')) {
+                drawer.classList.remove('is-active');
+                if (overlay) overlay.classList.remove('is-active');
+                document.body.style.overflow = '';
+              }
+
+              // Close desktop dropdowns
+              document.querySelectorAll('.has-dropdown.is-active').forEach(function(d) {
+                d.classList.remove('is-active');
+                const t = d.querySelector(':scope > .nav-link-subtle');
+                if (t) t.setAttribute('aria-expanded', 'false');
+              });
+            }
+          }
+        }, true);
+
+        // Tab button click
+        document.addEventListener('click', function(e) {
+          const tabBtn = e.target.closest('.study-filter-btn');
+          if (!tabBtn) return;
+          e.preventDefault();
+
+          const catId = tabBtn.getAttribute('data-study-filter');
+          if (catId && VALID_CATEGORIES.includes(catId)) {
+            try {
+              window.history.pushState(null, '', '#' + catId);
+            } catch(err) {
+              window.location.hash = catId;
+            }
+            applyCategory(catId, true);
+          }
+        });
+
+        // Ensure run after DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+          applyCategory(getActiveCategory(), false);
+        });
+
+        window.addEventListener('load', function() {
+          if (window.location.hash) {
+            applyCategory(getActiveCategory(), true);
+          }
+        });
+      })();
+    </script>
 
     <!-- ========================================================================
          REQUEST STUDY MATERIAL FORM
