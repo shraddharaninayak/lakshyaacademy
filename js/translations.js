@@ -665,6 +665,50 @@ window.LAKSHYA_I18N = {
   "English Grammar & Vocabulary": "इंग्रजी व्याकरण आणि शब्दसंग्रह",
   "English": "इंग्रजी",
   "Ethics": "नीतिशास्त्र",
+  "Governance": "शासन आणि प्रशासन",
+  "Indian Polity – Part 1": "भारतीय राज्यघटना – भाग १",
+  "Indian Polity - Part 1": "भारतीय राज्यघटना – भाग १",
+  "Indian Polity – Part 2": "भारतीय राज्यघटना – भाग २",
+  "Indian Polity - Part 2": "भारतीय राज्यघटना – भाग २",
+  "Indian Society": "भारतीय समाजव्यवस्था",
+  "Internal Security": "अंतर्गत सुरक्षा",
+  "Comprehensive study material covering internal security challenges, border management, cyber security, terrorism, insurgency, organised crime, and the role of security agencies.":
+    "अंतर्गत सुरक्षेची आव्हाने, सीमा व्यवस्थापन, सायबर सुरक्षा, दहशतवाद, बंडखोरी, संघटित गुन्हेगारी आणि सुरक्षा यंत्रणांची भूमिका समाविष्ट असलेले सर्वसमावेशक अभ्यास साहित्य.",
+  "International Relations": "आंतरराष्ट्रीय संबंध",
+  "Study material covering India's foreign policy, relations with neighbouring countries, bilateral and multilateral relations, international organisations, and important global developments.":
+    "भारताचे परराष्ट्र धोरण, शेजारील देशांशी संबंध, द्विपक्षीय आणि बहुपक्षीय संबंध, आंतरराष्ट्रीय संघटना आणि महत्त्वाच्या जागतिक घडामोडी समाविष्ट असलेले अभ्यास साहित्य.",
+  "Marathi Grammar (मराठी व्याकरण)": "मराठी व्याकरण व शब्दसंग्रह",
+  "Marathi Grammar": "मराठी व्याकरण",
+  "मराठी व्याकरणातील शब्दांच्या जाती, संधी, समास, काळ, प्रयोग, वाक्यरचना, म्हणी आणि वाक्प्रचार यांचा अभ्यास करण्यासाठी उपयुक्त अभ्यास साहित्य.":
+    "मराठी व्याकरणातील शब्दांच्या जाती, संधी, समास, काळ, प्रयोग, वाक्यरचना, म्हणी आणि वाक्प्रचार यांचा अभ्यास करण्यासाठी उपयुक्त अभ्यास साहित्य.",
+  "Modern History Part 1": "आधुनिक भारताचा इतिहास – भाग १",
+  "Modern History – Part 1": "आधुनिक भारताचा इतिहास – भाग १",
+  "Modern History - Part 1": "आधुनिक भारताचा इतिहास – भाग १",
+  "Modern History Part 2": "आधुनिक भारताचा इतिहास – भाग २",
+  "Modern History – Part 2": "आधुनिक भारताचा इतिहास – भाग २",
+  "Modern History - Part 2": "आधुनिक भारताचा इतिहास – भाग २",
+  "Study material covering the arrival of European powers in India, the establishment of British rule, major historical events, and the early phase of the Indian freedom struggle.":
+    "भारतात युरोपीय सत्तांचे आगमन, ब्रिटिश सत्तेची स्थापना, प्रमुख ऐतिहासिक घटना आणि भारतीय स्वातंत्र्यलढ्याचा सुरुवातीचा टप्पा समाविष्ट असलेले अभ्यास साहित्य.",
+  "Study material covering the later phase of the Indian freedom struggle, important movements, revolutionary activities, constitutional developments, and India's independence.":
+    "भारतीय स्वातंत्र्यलढ्याचा उत्तरार्ध, महत्त्वाच्या चळवळी, क्रांतिकारक कारवाया, घटनात्मक घडामोडी आणि भारताचे स्वातंत्र्य समाविष्ट असलेले अभ्यास साहित्य.",
+  "Physics & Chemistry": "भौतिकशास्त्र आणि रसायनशास्त्र",
+  "Physics and Chemistry": "भौतिकशास्त्र आणि रसायनशास्त्र",
+  "Comprehensive study material covering important concepts, fundamentals, scientific principles, chemical reactions, laws, and applications of Physics and Chemistry.":
+    "भौतिकशास्त्र आणि रसायनशास्त्रातील महत्त्वाच्या संकल्पना, मूलभूत तत्त्वे, वैज्ञानिक नियम, रासायनिक अभिक्रिया आणि उपयोजन समाविष्ट असलेले सर्वसमावेशक अभ्यास साहित्य.",
+  "Reasoning": "बुद्धिमापन चाचणी",
+  "Study material covering verbal and non-verbal reasoning, logical thinking, analytical ability, puzzles, coding-decoding, series, and problem-solving techniques.":
+    "शाब्दिक व अशाब्दिक बुद्धिमत्ता, तार्किक विचार, विश्लेषणात्मक क्षमता, कोडी, कोडिंग-डिकोडिंग, अंकमालिका आणि समस्या निवारण तंत्रे समाविष्ट असलेले अभ्यास साहित्य.",
+  "Social Reformers": "समाजसुधारक",
+  "Comprehensive study material covering important Indian and Maharashtra social reformers, their contributions, social movements, organisations, and role in transforming Indian society.":
+    "महत्त्वाचे भारतीय आणि महाराष्ट्रातील समाजसुधारक, त्यांचे योगदान, सामाजिक चळवळी, संस्था आणि भारतीय समाजाच्या परिवर्तनातील भूमिका यांचा समावेश असलेले सर्वसमावेशक अभ्यास साहित्य.",
+  "Study material covering the structure, diversity, social issues, traditions, and development of Indian society.":
+    "भारतीय समाजाची रचना, विविधता, सामाजिक समस्या, परंपरा आणि विकास समाविष्ट असलेले अभ्यास साहित्य.",
+  "Detailed study material covering advanced topics in Indian Polity, constitutional provisions, governance structures, and important political concepts for competitive examinations.":
+    "स्पर्धा परीक्षांसाठी भारतीय राज्यव्यवस्थेतील प्रगत विषय, घटनात्मक तरतुदी, शासन रचना आणि महत्त्वाच्या राजकीय संकल्पना समाविष्ट असलेले सविस्तर अभ्यास साहित्य.",
+  "Comprehensive study material covering the Indian Constitution, constitutional framework, political institutions, and fundamental principles of Indian governance.":
+    "भारतीय संविधान, घटनात्मक चौकट, राजकीय संस्था आणि भारतीय प्रशासनाची मूलभूत तत्त्वे समाविष्ट असलेले सर्वसमावेशक अभ्यास साहित्य.",
+  "Comprehensive study material covering governance concepts, transparency, accountability, public administration, citizen participation, and government policies for competitive examinations.":
+    "स्पर्धा परीक्षांसाठी शासन संकल्पना, पारदर्शकता, उत्तरदायित्व, सार्वजनिक प्रशासन, नागरिक सहभाग आणि सरकारी धोरणे समाविष्ट असलेले सर्वसमावेशक अभ्यास साहित्य.",
   "Study material covering ethical principles, integrity, aptitude, values, and ethics-related topics for competitive examinations.":
     "स्पर्धा परीक्षांसाठी नैतिक तत्त्वे, सत्यनिष्ठा, अभियोग्यता, मूल्ये आणि नीतिशास्त्राशी संबंधित विषयांचा समावेश असलेले अभ्यास साहित्य.",
   "General Science": "सामान्य विज्ञान",
@@ -1729,6 +1773,22 @@ window.LAKSHYA_I18N = {
   "Access standard textbooks, NCERT summaries, official government periodicals, previous question papers, and comprehensive examination patterns.":
     "मानक पाठ्यपुस्तके, NCERT सारांश, अधिकृत सरकारी नियतकालिके, मागील प्रश्नपत्रिका आणि सर्वसमावेशक परीक्षा पद्धतींमध्ये प्रवेश करा.",
   "School Books (State Board)": "शालेय पुस्तके (राज्य मंडळ)",
+  "School Books Part 1": "शालेय पुस्तके भाग १",
+  "School Books Part 2": "शालेय पुस्तके भाग २",
+  "Comprehensive foundational compilations from Maharashtra State Board school textbooks covering History, Geography, Civics, and General Science for competitive examinations.":
+    "स्पर्धा परीक्षांसाठी इतिहास, भूगोल, नागरिकशास्त्र आणि सामान्य विज्ञान समाविष्ट असलेली महाराष्ट्र राज्य मंडळाच्या शालेय पाठ्यपुस्तकांमधील सर्वसमावेशक मूलभूत संकलने.",
+  "Comprehensive foundational compilations from Maharashtra State Board school textbooks covering History, Geography, Civics, and General Science.":
+    "इतिहास, भूगोल, नागरिकशास्त्र आणि सामान्य विज्ञान समाविष्ट असलेली महाराष्ट्र राज्य मंडळाच्या शालेय पाठ्यपुस्तकांमधील मूलभूत संकलने.",
+  "Advanced higher secondary compilations from Maharashtra State Board school textbooks focusing on General Science, state administration, and applied concepts.":
+    "सामान्य विज्ञान, राज्य प्रशासन आणि उपयोजित संकल्पनांवर लक्ष केंद्रित करणारी महाराष्ट्र राज्य मंडळाच्या उच्च माध्यमिक शालेय पाठ्यपुस्तकांमधील प्रगत संकलने.",
+  "Ancient and Medieval History": "प्राचीन व मध्ययुगीन इतिहास",
+  "Study resources covering ancient and medieval Indian history, including major dynasties, empires, kingdoms, historical events, rulers, administration, and important developments.":
+    "प्रमुख राजवंश, साम्राज्ये, राज्ये, ऐतिहासिक घटना, राज्यकर्ते, प्रशासन आणि महत्त्वाच्या घडामोडींचा समावेश असलेले प्राचीन आणि मध्ययुगीन भारताचा इतिहास अभ्यास साहित्य.",
+  "Art and Culture": "कला व संस्कृती",
+  "Study resources covering Indian art and culture, including architecture, paintings, sculpture, classical dances, music, literature, festivals, traditions, and cultural heritage.":
+    "वास्तुकला, चित्रे, शिल्पकला, शास्त्रीय नृत्ये, संगीत, साहित्य, सण, परंपरा आणि सांस्कृतिक वारसा यासह भारतीय कला आणि संस्कृतीचा समावेश असलेले अभ्यास साहित्य.",
+  "Section 03": "विभाग ०३",
+  "Section 04": "विभाग ०४",
   "Essential chapter-wise compilations from 6th to 12th standard Maharashtra State Board Balbharati textbooks covering Maharashtra History, Geography, Civics, and General Science.":
     "महाराष्ट्राचा इतिहास, भूगोल, नागरिकशास्त्र आणि सामान्य विज्ञान यांचा समावेश असलेली 6 वी ते 12 वी महाराष्ट्र राज्य मंडळ बालभारती पाठ्यपुस्तके मधील आवश्यक अध्याय-वार संकलन.",
   "State Board 6th-10th": "राज्य मंडळ 6वी-10वी",
