@@ -271,6 +271,103 @@
         padding: 0.25rem 0.65rem;
       }
     }
+
+    /* ========================================================================
+       CLASS MAGAZINE SECTION ENHANCEMENT
+       ======================================================================== */
+    .magazine-edition-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .magazine-cover-link {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 30, 54, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .magazine-cover-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 30, 54, 0.2);
+    }
+    .magazine-cover-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 1536;
+      object-fit: cover;
+      display: block;
+    }
+    .magazine-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.35rem;
+      border-radius: 8px;
+      font-size: clamp(0.68rem, 1.8vw, 0.74rem);
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(15, 30, 54, 0.12);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      line-height: 1.25;
+    }
+    .magazine-action-btn:hover {
+      transform: translateY(-2px);
+    }
+    .magazine-action-btn--en {
+      background: #0F1E36;
+      color: #FFFFFF !important;
+    }
+    .magazine-action-btn--en:hover {
+      background: #1e3a67;
+      color: #FFFFFF !important;
+      box-shadow: 0 5px 12px rgba(15, 30, 54, 0.25);
+    }
+    .magazine-action-btn--mr {
+      background: #8B1E1E;
+      color: #FFFFFF !important;
+    }
+    .magazine-action-btn--mr:hover {
+      background: #a82525;
+      color: #FFFFFF !important;
+      box-shadow: 0 5px 12px rgba(139, 30, 30, 0.25);
+    }
+    @media (max-width: 600px) {
+      .magazine-single-wrap article.card-bespoke {
+        padding: 1.5rem 1.15rem 1.35rem !important;
+      }
+      .magazine-editions-showcase {
+        gap: 0.85rem !important;
+        padding-top: 1rem !important;
+      }
+      .magazine-action-btn {
+        padding: 0.55rem 0.25rem !important;
+        font-size: 0.72rem !important;
+      }
+    }
+
+    /* ========================================================================
+       TEST SERIES SECTION RESPONSIVE GRID (3 Desktop, 2 Tablet, 1 Mobile)
+       ======================================================================== */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      #test-series .grid-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.5rem !important;
+      }
+    }
+    @media (max-width: 640px) {
+      #test-series .grid-3 {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+    }
   </style>
 </head>
 <body class="study-page">
@@ -452,25 +549,6 @@
           </p>
           <p class="flagship-banner__txt-col">
             Monthly Current Affairs Magazines<br>Weekly Diagnostic Test Series
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         INTRO NARRATIVE
-         ======================================================================== -->
-    <section class="section-text-content pv-large bg-colorway-beige">
-      <div class="section section--medium">
-        <div class="content txt-center" data-animate="fade">
-          <span class="txt-script" style="margin-bottom: 0.5rem;">Academic Excellence</span>
-          <p style="margin-bottom: 2rem;">
-            <span class="h4" style="color: var(--color-slate); font-weight: 500;">
-              "Structured classroom notes, updated monthly magazines, and rigorous test series form the bedrock of top-tier MPSC rankers."
-            </span>
-          </p>
-          <p class="lead">
-            Lakshya Career Academy's internal classroom resources are curated directly under the academic leadership of Atul Nikumbh, Nishant Pawar, and Pranjal Nikumbh. Designed for maximum conceptual retention and answer-writing clarity.
           </p>
         </div>
       </div>
@@ -1364,51 +1442,58 @@
             </p>
           </div>
 
-          <div class="grid grid-3" style="gap: 2rem;">
+          <div class="magazine-single-wrap" style="max-width: 880px; margin: 0 auto;">
             
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-gold); color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Monthly Compendium
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Lakshya Current Affairs Monthly Edition</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+            <article class="card-bespoke" style="padding: 2.25rem 2rem 2rem; background: #fff; display: flex; flex-direction: column; border-radius: 20px; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 12px 36px rgba(15, 30, 54, 0.06);">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+                <span style="background: var(--color-gold); color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  Monthly Compendium
+                </span>
+                <span style="background: rgba(15, 30, 54, 0.06); color: var(--color-slate); font-size: 0.74rem; font-weight: 700; padding: 0.28rem 0.75rem; border-radius: 6px;">
+                  October 2026 Edition
+                </span>
+              </div>
+
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem; font-size: 1.45rem; font-weight: 800; line-height: 1.25;">Lakshya Current Affairs Monthly Edition</h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; font-size: 0.88rem; max-width: 760px;">
                 Comprehensive monthly analysis covering Maharashtra government policies, national milestones, international events, economic indicators, and sports achievements with 100 practice MCQs.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Marathi &amp; English</span>
-                <a href="assets/docs/magazine-current-affairs-monthly.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--gold">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Read Magazine (PDF)">Read Magazine (PDF)</span></span>
-                </a>
-              </div>
-            </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-gold); color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Special Edition
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Maharashtra State Budget &amp; Economic Survey Issue</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Special annual edition breaking down the Maharashtra State Budget, Economic Survey statistical charts, infrastructure allocations, and welfare schemes for Prelims and Mains.
-              </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Annual Digest</span>
-                <a href="assets/docs/magazine-budget-economic-survey.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--gold">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Read Issue (PDF)">Read Issue (PDF)</span></span>
-                </a>
-              </div>
-            </article>
+              <!-- Two Magazine Editions: English & Marathi Side-by-Side -->
+              <div class="magazine-editions-showcase" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--color-border-subtle); align-items: stretch;">
+                
+                <!-- English Edition -->
+                <div class="magazine-edition-col">
+                  <div style="margin-bottom: 0.65rem; width: 100%;">
+                    <span style="display: inline-block; background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.01em; box-shadow: 0 2px 6px rgba(15,30,54,0.15);">
+                      October 2026
+                    </span>
+                  </div>
+                  <a href="assets/magazine/Lakshya%20IAS_October%20-2026_Monthly%20Current%20Affairs%20Magazine%20(English-org).pdf" target="_blank" rel="noopener noreferrer" class="magazine-cover-link" title="Open Lakshya Current Affairs October 2026 English Edition PDF" aria-label="Open Lakshya Current Affairs October 2026 English Edition PDF">
+                    <img src="assets/magazine/magazine-cover-oct-2026-en.jpg" alt="Lakshya Current Affairs October 2026 English Edition Magazine Cover" class="magazine-cover-img" loading="lazy">
+                  </a>
+                  <a href="assets/magazine/Lakshya%20IAS_October%20-2026_Monthly%20Current%20Affairs%20Magazine%20(English-org).pdf" target="_blank" rel="noopener noreferrer" class="magazine-action-btn magazine-action-btn--en">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span data-txt="Read English Magazine">Read English Magazine</span>
+                  </a>
+                </div>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: #E2E8F0; color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Archives
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Previous Months Magazine Archive</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Past 12 months magazine issues compiled into subjectwise revision booklets for quick pre-exam review.
-              </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-muted); font-weight: 600;">Status: Coming Soon</span>
-                <span class="btn btn--small" style="background: #EDF2F7; color: #718096; cursor: not-allowed; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Coming Soon</span>
+                <!-- Marathi Edition -->
+                <div class="magazine-edition-col">
+                  <div style="margin-bottom: 0.65rem; width: 100%;">
+                    <span style="display: inline-block; background: #8B1E1E; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 9999px; letter-spacing: 0.01em; box-shadow: 0 2px 6px rgba(139,30,30,0.15);">
+                      ऑक्टोबर २०२६
+                    </span>
+                  </div>
+                  <a href="assets/magazine/LAKSHYA%20IAS_October%20-2026_Monthly%20Current%20Affairs%20Magazine%20(Marathi-org).pdf" target="_blank" rel="noopener noreferrer" class="magazine-cover-link" title="लक्ष्य चालू घडामोडी ऑक्टोबर २०२६ मराठी मासिक पीडीएफ उघडा" aria-label="लक्ष्य चालू घडामोडी ऑक्टोबर २०२६ मराठी मासिक पीडीएफ उघडा">
+                    <img src="assets/magazine/magazine-cover-oct-2026-mr.jpg" alt="लक्ष्य चालू घडामोडी ऑक्टोबर २०२६ मराठी आवृत्ती मासिक मुखपृष्ठ" class="magazine-cover-img" loading="lazy">
+                  </a>
+                  <a href="assets/magazine/LAKSHYA%20IAS_October%20-2026_Monthly%20Current%20Affairs%20Magazine%20(Marathi-org).pdf" target="_blank" rel="noopener noreferrer" class="magazine-action-btn magazine-action-btn--mr">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span data-txt="मराठी मासिक वाचा">मराठी मासिक वाचा</span>
+                  </a>
+                </div>
+
               </div>
             </article>
 
@@ -1426,53 +1511,437 @@
           </div>
 
           <div class="grid grid-3" style="gap: 2rem;">
-            
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-slate); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                MPSC Prelims Test Series
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Rajyaseva &amp; Combine Prelims OMR Test Series</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Full-length 100-mark OMR tests simulating exact exam conditions, negative marking elimination drills, and CSAT speed tests with answer keys.
+            <!-- TEST 01: Test 01: School Books 1 (New Batch 2024–2025) -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Foundation Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 01
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 01: School Books 1 (New Batch 2024–2025)
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                State board textbook foundation evaluation and merit score sheet for new batch preparation.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Weekly Schedule</span>
-                <a href="assets/docs/test-series-prelims-omr.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy">
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Merit Sheet • PDF</span>
+                <a href="assets/Test%20Series/TEST%201%20School%20books%201%20New%20batch%202024-2025.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
                   <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-slate); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Mains Answer Writing
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Mains Descriptive Answer Evaluation Program</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Daily answer writing questions evaluated line-by-line with direct feedback on paper structure, keyword density, and diagram representation.
+            <!-- TEST 14: Test 14: Polity & History Subjective 1 -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #8B1E1E; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Subjective Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 14
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 14: Polity & History Subjective 1
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Mains descriptive subjective paper covering Indian Polity, Constitution and History (250 Marks).
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Mentors Evaluated</span>
-                <a href="assets/docs/test-series-mains-answer-writing.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Evaluation Model (PDF)">View Evaluation Model (PDF)</span></span>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Mains Subjective • PDF</span>
+                <a href="assets/Test%20Series/Test%20No%2014%20Polity-hist%20subj%201.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
                 </a>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: #E2E8F0; color: var(--color-slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Online Portal
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">Online Diagnostic Test Portal</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Digital test portal for remote aspirants with instant score analytics, time-per-question metrics, and rank comparisons across Maharashtra.
+            <!-- TEST 17: Test 17: Descriptive International Relations -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #8B1E1E; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Descriptive Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 17
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 17: Descriptive International Relations
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Mains descriptive examination paper focusing on International Relations and foreign policy (250 Marks).
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-muted); font-weight: 600;">Status: Coming Soon</span>
-                <span class="btn btn--small" style="background: #EDF2F7; color: #718096; cursor: not-allowed; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Coming Soon</span>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Mains Descriptive • PDF</span>
+                <a href="assets/Test%20Series/TEST%20No%2017%20Descriptive%20IR.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
               </div>
             </article>
 
+            <!-- TEST 18: Test 18: Descriptive Examination Test -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #8B1E1E; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Descriptive Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 18
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 18: Descriptive Examination Test
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Full descriptive mock test paper designed for analytical answer writing practice (250 Marks).
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Mains Descriptive • PDF</span>
+                <a href="assets/Test%20Series/TEST%20No%2018%20Descriptive.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 24: Test 24: Indian Polity Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 24
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 24: Indian Polity Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Complete 44-page full-length question paper on Indian Constitution, governance structures and rights.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">44-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%2024%20Indian%20Polity%20Full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 25: Test 25: General Science Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 25
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 25: General Science Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Complete 40-page preliminary examination paper covering Physics, Chemistry, Biology and Technology.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">40-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%20No%2025%20General%20Science%20Full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 26: Test 26: Reasoning Half Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #B38E46; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Half Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 26
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 26: Reasoning Half Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Diagnostic CSAT reasoning evaluation paper and score analysis sheet assessing logical deduction.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Score Roster • PDF</span>
+                <a href="assets/Test%20Series/TEST%2026%20REASONING%20HALF%20LENGTH.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 26: Test 26: Modern India Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 26
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 26: Modern India Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Extensive 46-page full-length mock paper covering Modern Indian History and National Movement.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">46-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%20No%2026%20%20Modern%20India%20Full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 27: Test 27: Modern India Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 27
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 27: Modern India Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Full-length Modern Indian History evaluation sheet with performance rankings and marks breakdown.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Score Roster • PDF</span>
+                <a href="assets/Test%20Series/TEST%2027%20Modern%20India%20Full%20Length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 27: Test 27: Reasoning Half Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #B38E46; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Half Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 27
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 27: Reasoning Half Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                24-page CSAT mental ability and analytical reasoning practice test paper with detailed solutions.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">24-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%2027%20Reasoning%20Half%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 28: Test 28: Indian Economy Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 28
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 28: Indian Economy Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Official answer key and question solutions sheet for the full-length Indian Economy test series.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Answer Key • PDF</span>
+                <a href="assets/Test%20Series/Test%2028%20Indian%20Economy%20Full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 29: Test 29: Geography Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 29
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 29: Geography Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Full-length Physical, Indian and Maharashtra Geography diagnostic evaluation report with scores.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Evaluation Report • PDF</span>
+                <a href="assets/Test%20Series/TEST%2029%20GEOGRAPHY%20FULL%20LENGTH.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 30: Test 30: Indian Economy Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 30
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 30: Indian Economy Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Full-length Indian Economy assessment answer key covering macroeconomics and fiscal policy.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Answer Key • PDF</span>
+                <a href="assets/Test%20Series/Test%2030%20Indian%20Economy%20Full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 30: Test 30: Reasoning Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 30
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 30: Reasoning Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Exhaustive 30-page CSAT full-length reasoning and quantitative aptitude question paper with keys.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">30-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%2030%20Reasoining%20full%20length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 31: Test 31: Ancient & Medieval India Full Length -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #0F1E36; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Full Length Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 31
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 31: Ancient & Medieval India Full Length
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Detailed 38-page question paper covering Ancient and Medieval Indian History, art and culture.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">38-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%20No%2031%20Ancient%20and%20Medieval%20full%20Length.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 31: Test 31: CSAT Comprehensive 01 Result -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #1E293B; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Comprehensive Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 31
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 31: CSAT Comprehensive 01 Result
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Merit roster, score compilation and comparative evaluation results for CSAT Mock Test 01.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">Merit Roster • PDF</span>
+                <a href="assets/Test%20Series/TEST%20NO%2031%20CSAT%20COMPRENSIVE%2001%20RESULT.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 33: Test 33: GS Comprehensive 01 -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #1E293B; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Comprehensive Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 33
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 33: GS Comprehensive 01
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                Full-scale 45-page General Studies Comprehensive Mock Test 01 simulating MPSC Prelims format.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">45-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%2033%20GS%20comprehensive%2001.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- TEST 37: Test 37: GS Comprehensive 02 -->
+            <article class="card-bespoke" style="padding: 1.75rem; background: #FFFFFF; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid var(--color-border-subtle); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #1E293B; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.03em;">
+                  Comprehensive Test
+                </span>
+                <span style="font-size: 0.72rem; font-weight: 700; color: #8C6B2D; background: #FBF6EC; border: 1px solid rgba(179, 142, 70, 0.3); padding: 0.18rem 0.55rem; border-radius: 9999px; letter-spacing: 0.02em;">
+                  TEST 37
+                </span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem; font-size: 1.12rem; line-height: 1.35;">
+                Test 37: GS Comprehensive 02
+              </h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                40-page MPSC General Studies Comprehensive Mock Test 02 with full syllabus coverage and solutions.
+              </p>
+              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.78rem; color: var(--color-text-secondary); font-weight: 600;">40-Page Paper • PDF</span>
+                <a href="assets/Test%20Series/Test%2037%20GS%20comprehensive.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--burgundy" style="display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Test Paper (PDF)">View Test Paper (PDF)</span></span>
+                </a>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -1867,7 +2336,7 @@
 
         var targetDoc = 'assets/docs/class-notes-polity-governance.pdf';
         if (mat && mat.indexOf('Magazine') !== -1) {
-          targetDoc = 'assets/docs/magazine-current-affairs-monthly.pdf';
+          targetDoc = 'assets/magazine/Lakshya%20IAS_October%20-2026_Monthly%20Current%20Affairs%20Magazine%20(English-org).pdf';
         } else if (mat && mat.indexOf('Test Series') !== -1) {
           targetDoc = 'assets/docs/test-series-prelims-omr.pdf';
         }
