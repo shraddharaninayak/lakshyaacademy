@@ -1002,6 +1002,34 @@
   }
 }
 
+/* Success Stories Hall of Fame Hero Banner Custom Subject Positioning */
+.flagship-banner__img--success-stories img,
+.flagship-banner__img-success-stories {
+  object-fit: cover;
+  object-position: 68% 30%;
+}
+
+@media (max-width: 1024px) {
+  .flagship-banner__img--success-stories img,
+  .flagship-banner__img-success-stories {
+    object-position: 75% 25%;
+  }
+}
+
+@media (max-width: 768px) {
+  .flagship-banner__img--success-stories img,
+  .flagship-banner__img-success-stories {
+    object-position: 70% 20%;
+  }
+}
+
+@media (max-width: 480px) {
+  .flagship-banner__img--success-stories img,
+  .flagship-banner__img-success-stories {
+    object-position: 70% 20%;
+  }
+}
+
 /* Accessible Visually Hidden Utility */
 .visually-hidden {
   position: absolute !important;

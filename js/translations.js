@@ -1773,6 +1773,13 @@ window.LAKSHYA_I18N = {
   "Access standard textbooks, NCERT summaries, official government periodicals, previous question papers, and comprehensive examination patterns.":
     "मानक पाठ्यपुस्तके, NCERT सारांश, अधिकृत सरकारी नियतकालिके, मागील प्रश्नपत्रिका आणि सर्वसमावेशक परीक्षा पद्धतींमध्ये प्रवेश करा.",
   "School Books (State Board)": "शालेय पुस्तके (राज्य मंडळ)",
+  "Learn Anytime, Anywhere": "कधीही, कुठेही शिका",
+  "Access Lakshya Academy learning resources through our mobile app.": "आमच्या मोबाईल ॲपद्वारे लक्ष्य अकॅडमीच्या अभ्यास साहित्यात प्रवेश मिळवा.",
+  "Download App": "ॲप डाउनलोड करा",
+  "Mobile App": "मोबाईल ॲप",
+  "MOBILE APP": "मोबाईल ॲप",
+  "Official Learning App": "अधिकृत लर्निंग ॲप",
+  "GET IT ON": "येथून मिळवा",
   "School Books Part 1": "शालेय पुस्तके भाग १",
   "School Books Part 2": "शालेय पुस्तके भाग २",
   "Comprehensive foundational compilations from Maharashtra State Board school textbooks covering History, Geography, Civics, and General Science for competitive examinations.":

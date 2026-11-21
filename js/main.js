@@ -1100,20 +1100,7 @@ function initStudyMaterialRouting() {
       }
     });
 
-    // 2. Update category tab buttons
-    const tabs = document.querySelectorAll('.study-filter-btn');
-    tabs.forEach(function(btn) {
-      const filter = btn.getAttribute('data-study-filter');
-      if (filter === catId) {
-        btn.classList.add('is-active', 'btn--burgundy');
-        btn.classList.remove('btn--gold');
-        btn.setAttribute('aria-selected', 'true');
-      } else {
-        btn.classList.remove('is-active', 'btn--burgundy');
-        btn.classList.add('btn--gold');
-        btn.setAttribute('aria-selected', 'false');
-      }
-    });
+
 
     // 3. Scroll to category content if requested
     if (shouldScroll) {
@@ -1185,20 +1172,5 @@ function initStudyMaterialRouting() {
     }
   }, true);
 
-  // Tab button click listener
-  document.addEventListener('click', function(e) {
-    const tabBtn = e.target.closest('.study-filter-btn');
-    if (!tabBtn) return;
-    e.preventDefault();
 
-    const catId = tabBtn.getAttribute('data-study-filter');
-    if (catId && VALID_CATEGORIES.includes(catId)) {
-      try {
-        window.history.pushState(null, '', '#' + catId);
-      } catch(err) {
-        window.location.hash = catId;
-      }
-      applyCategory(catId, true);
-    }
-  });
 }
