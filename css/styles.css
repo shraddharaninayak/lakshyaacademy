@@ -2,7 +2,7 @@
    THE LAKSHYA CAREER ACADEMY — EDITORIAL DESIGN SYSTEM
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
 
 :root {
   /* Brand Colorways */
@@ -36,9 +36,10 @@
   --color-border-subtle: rgba(18, 24, 32, 0.08);
   --color-border-light: rgba(255, 255, 255, 0.15);
 
-  /* Typography Stacks (Manrope Headings & Inter Body) */
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography Stacks (Poppins Global Typography) */
+  --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
 
   /* Aliases for full backwards compatibility across component CSS */
   --font-display: var(--font-heading);
@@ -182,7 +183,7 @@ ul, ol {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY HIERARCHY (Manrope Headings & Inter Body)
+   TYPOGRAPHY HIERARCHY (Poppins Headings & Body)
    ========================================================================== */
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
@@ -377,3 +378,94 @@ h6, .h6 {
 .gap-small  { gap: 1.25rem; }
 .gap-medium { gap: 2rem; }
 .gap-large  { gap: 3rem; }
+/* ==========================================================================
+   POPPINS GLOBAL TYPOGRAPHY SETTINGS
+   ========================================================================== */
+html, body {
+  font-family: var(--font-body);
+}
+
+/* Main Headings: Poppins Bold (700) */
+h1, .h1,
+h2, .h2,
+.page-banner__title,
+.flagship-banner__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Section Headings: Poppins SemiBold (600) */
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6,
+.section-title,
+.card-bespoke__title,
+.course-card__title,
+.class-note-title,
+.story-card__title,
+.school-book-title,
+.ncert-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* Subheadings: Poppins Medium (500) */
+.lead,
+.subheading,
+.section-subtitle,
+.flagship-banner__txt-col,
+.card-bespoke__subtitle,
+.course-card__subtitle,
+.sub-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Body Text & Descriptions: Poppins Regular (400) */
+body, p, li,
+.desc,
+.description,
+.card-bespoke__desc,
+.class-note-desc,
+.testimonial-card__text {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Navigation Menu: Poppins Medium (500) */
+.main-menu__nav a,
+.nav-link,
+.nav-link-subtle,
+.nav-dropdown a,
+.dropdown-link,
+.main-menu__link,
+.main-menu__sublink,
+.menu-item-link,
+.menu-link,
+.menu-trigger {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+}
+
+/* Buttons and Labels: Poppins SemiBold (600) */
+button,
+.btn,
+.button,
+.btn__txt,
+.btn__txt-inner,
+.class-note-pill-btn,
+.magazine-action-btn,
+.course-tab-btn,
+.badge,
+.pill,
+.card-bespoke__badge,
+.class-note-badge,
+.class-note-edition-pill,
+label,
+.form-label,
+.txt-uppercase-cap,
+.txt-script {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
