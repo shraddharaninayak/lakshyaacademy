@@ -7180,3 +7180,213 @@ body {
     padding-right: 0.85rem !important;
   }
 }
+
+/* ==========================================================================
+   20. FIXED FLOATING SOCIAL MEDIA TOOLBAR
+   ========================================================================== */
+.floating-social-toolbar {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 990;
+  pointer-events: none;
+}
+
+.floating-social-toolbar__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.floating-social-btn {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 2px 5px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.25s ease, 
+              filter 0.25s ease,
+              background-color 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Legacy floating whatsapp pill removed in favor of unified toolbar */
+.floating-whatsapp-pill {
+  display: none !important;
+}
+
+.floating-social-btn:hover {
+  transform: translateX(-4px) scale(1.08);
+}
+
+.floating-social-btn:active {
+  transform: translateX(-1px) scale(0.96);
+}
+
+.floating-social-btn .floating-social-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* 1. WhatsApp */
+.floating-social-btn--whatsapp {
+  background: #25D366;
+  fill: #FFFFFF;
+}
+.floating-social-btn--whatsapp:hover {
+  background: #20ba5a;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* 2. Instagram */
+.floating-social-btn--instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  fill: #FFFFFF;
+}
+.floating-social-btn--instagram:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(225, 48, 108, 0.5), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* 3. YouTube */
+.floating-social-btn--youtube {
+  background: #FF0000;
+  fill: #FFFFFF;
+}
+.floating-social-btn--youtube:hover {
+  background: #E60000;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* 4. Google Play Store */
+.floating-social-btn--playstore {
+  background: #18191C;
+}
+.floating-social-btn--playstore:hover {
+  background: #000000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(66, 133, 244, 0.35);
+}
+
+/* Interactive Hover Tooltips */
+.floating-social-tooltip,
+.floating-social-btn[data-tooltip]::before {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(17, 24, 39, 0.94);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
+  z-index: 10;
+}
+
+.floating-social-btn[data-tooltip]::before {
+  content: attr(data-tooltip);
+}
+
+.floating-social-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(17, 24, 39, 0.94);
+}
+
+.floating-social-btn[data-tooltip]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 7px);
+  transform: translateY(-50%) translateX(6px);
+  border-width: 5px 0 5px 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(17, 24, 39, 0.94);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
+  z-index: 11;
+}
+
+.floating-social-btn[data-tooltip] .floating-social-tooltip {
+  display: none;
+}
+
+.floating-social-btn:hover::before,
+.floating-social-btn:hover::after,
+.floating-social-btn:focus-visible::before,
+.floating-social-btn:focus-visible::after,
+.floating-social-btn:hover .floating-social-tooltip,
+.floating-social-btn:focus-visible .floating-social-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 768px) {
+  .floating-social-toolbar {
+    right: 10px;
+  }
+  .floating-social-toolbar__inner {
+    gap: 8px;
+  }
+  .floating-social-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .floating-social-btn .floating-social-icon {
+    width: 19px;
+    height: 19px;
+  }
+  .floating-social-btn:hover {
+    transform: none;
+  }
+  .floating-social-btn:active {
+    transform: scale(0.92);
+  }
+  .floating-social-tooltip,
+  .floating-social-btn::before,
+  .floating-social-btn::after {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-social-toolbar {
+    right: 8px;
+  }
+  .floating-social-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .floating-social-btn .floating-social-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
