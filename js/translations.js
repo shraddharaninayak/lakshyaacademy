@@ -600,7 +600,7 @@ window.LAKSHYA_I18N = {
     "लोकराज्य आणि राज्य योजनांना प्रिलिम्स GS पेपर I सह जोडणे",
   "A definitive guide on how Maharashtra government monthly publications and annual budgets translate into high-frequency Prelims and Mains questions.":
     "महाराष्ट्र सरकारची मासिक प्रकाशने आणि वार्षिक बजेट उच्च-फ्रिक्वेंसी प्रिलिम्स आणि मुख्य प्रश्नांमध्ये कसे अनुवादित केले जाते याबद्दल निश्चित मार्गदर्शक.",
-  "Combine Group B": "गट बी एकत्र करा",
+  "Combine Group B": "संयुक्त गट ब",
   "📅 Aug 28, 2026": "📅 २८ ऑगस्ट २०२६",
   "⏱️ 5 Min Read": "⏱️ ५ मिनिटे वाचा",
   "PSI, STI & ASO Joint Prelims: The 100-Day Micro Timetable":
@@ -927,7 +927,7 @@ window.LAKSHYA_I18N = {
   "Selected Program *": "निवडलेला कार्यक्रम*",
   "Joint Subordinate Services • PSI • STI • ASO":
     "संयुक्त अधीनस्थ सेवा • PSI • STI • ASO",
-  "COMBINE GROUP B": "गट बी एकत्र करा",
+  "COMBINE GROUP B": "संयुक्त गट ब",
   "Unified Common Prelims (100M)Specialized Mains Blueprint":
     "युनिफाइड कॉमन प्रिलिम्स (100M)स्पेशलाइज्ड मेन्स ब्लूप्रिंट",
   "Police • Finance • SecretariatBatch Capped at 30 Aspirants":
@@ -1947,6 +1947,28 @@ window.LAKSHYA_I18N = {
     "प्रिलिम्स (GS आणि CSAT) आणि मुख्य (GS 1 ते 4 आणि भाषा) विषयवार वेटेजसह अधिकृत द्विभाषिक अभ्यासक्रम.",
   "Bilingual PDF": "द्विभाषिक PDF",
   "Request Syllabus": "अभ्यासक्रमाची विनंती करा",
+  "View Syllabus": "अभ्यासक्रम पहा",
+  "MPSC Rajyaseva Preliminary Examination Syllabus": "MPSC राज्यसेवा पूर्व परीक्षा अभ्यासक्रम",
+  "Bilingual syllabus for General Studies Paper I (200 Marks, 100 Qs) and CSAT Paper II (200 Marks, 80 Qs) covering History, Geography, Polity, Economy, Environment & Aptitude.":
+    "इतिहास, भूगोल, राज्यशास्त्र, अर्थव्यवस्था, पर्यावरण आणि अभियोग्यता समाविष्ट करणारा सामान्य अध्ययन पेपर I (200 गुण, 100 प्रश्न) आणि CSAT पेपर II (200 गुण, 80 प्रश्न) चा द्विभाषिक अभ्यासक्रम.",
+  "4 Pages • Bilingual PDF": "४ पाने • द्विभाषिक PDF",
+  "Combine Group B & C": "संयुक्त गट ब व क",
+  "MPSC Combine Group B & C (Prelims & Mains) Syllabus": "MPSC संयुक्त गट ब व क (पूर्व व मुख्य) अभ्यासक्रम",
+  "Topicwise syllabus for Combined Prelims (100 Marks) and Group B & Group C Mains (400 Marks across Languages & GS/Aptitude), including PSI physical and interview stages.":
+    "संयुक्त पूर्व परीक्षा (100 गुण) आणि गट ब व गट क मुख्य परीक्षा (भाषा व सामान्य अध्ययन 400 गुण) तसेच PSI शारीरिक चाचणी व मुलाखतीचा विषयवार अभ्यासक्रम.",
+  "Prelims & Mains Syllabus • EN & MR": "पूर्व व मुख्य अभ्यासक्रम • EN & MR",
+  "Revised Scheme • EN & MR PDFs": "सुधारित योजना • EN & MR PDF",
+  "Revised May 2026 • EN & MR PDFs": "सुधारित मे २०२६ • EN & MR PDF",
+  "9 Pages • Marathi Syllabus": "९ पाने • मराठी अभ्यासक्रम",
+  "Maharashtra Group-B (Non-Gazetted) Examination Scheme": "महाराष्ट्र गट-ब (अराजपत्रित) सेवा परीक्षा योजना",
+  "Official revised scheme for ASO, STI, PSI, and Sub-Registrar Grade-1 detailing cadre eligibility, PSI ground test & interview structure, exam centers, and selection criteria.":
+    "ASO, STI, PSI आणि दुय्यम निबंधक श्रेणी-१ साठी संवर्ग पात्रता, PSI शारीरिक चाचणी व मुलाखत रचना, परीक्षा केंद्रे आणि निवड निकष दर्शवणारी अधिकृत सुधारित परीक्षा योजना.",
+  "7 Pages • Revised Scheme": "७ पाने • सुधारित योजना",
+  "Combine Group C": "संयुक्त गट क",
+  "Maharashtra Group-C Services Examination Scheme": "महाराष्ट्र गट-क सेवा परीक्षा योजना",
+  "Official revised scheme (May 2026) for Industry Inspector, Excise SI, Tax Assistant, Clerk-Typist, and AMVI detailing Prelims, Mains, typing requirements, and percentile norms.":
+    "उद्योग निरीक्षक, दुय्यम निरीक्षक (राज्य उत्पादन शुल्क), कर सहायक, लिपिक-टंकलेखक आणि AMVI साठी पूर्व, मुख्य, टंकलेखन अटी व शतमत नियम दर्शवणारी मे २०२६ ची सुधारित योजना.",
+  "10 Pages • Revised May 2026": "१० पाने • सुधारित मे २०२६",
   "MPSC Combine Group B (PSI / STI / ASO) Syllabus":
     "MPSC एकत्रित गट B (PSI/STI/ASO) अभ्यासक्रम",
   "Comprehensive joint preliminary exam syllabus and individual Mains paper syllabus for PSI, STI, and ASO cadres.":

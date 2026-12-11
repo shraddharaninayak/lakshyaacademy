@@ -691,6 +691,278 @@
         text-align: center;
       }
     }
+
+    /* ============================================================
+       Syllabus PDF Cards Grid & Language Selection Modal
+       ============================================================ */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    @media (max-width: 768px) {
+      .syllabus-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+    .syllabus-card {
+      padding: 2rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-subtle);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .syllabus-card:hover,
+    .syllabus-card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(13, 27, 42, 0.08);
+      border-color: var(--color-gold);
+      outline: none;
+    }
+    .syllabus-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .syllabus-card__badge {
+      background: var(--color-slate);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+    .syllabus-card__lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: #FBF7EE;
+      color: #8A6A28;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+    .syllabus-card__lang-pill--bilingual {
+      background: #FFF5F3;
+      color: var(--color-burgundy);
+      border-color: rgba(139, 30, 30, 0.25);
+    }
+    .syllabus-card__footer {
+      border-top: 1px solid var(--color-border-subtle);
+      padding-top: 1rem;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .syllabus-card__meta {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* Syllabus Language Modal */
+    .syllabus-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(10, 17, 24, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .syllabus-modal.is-open {
+      display: flex;
+      animation: fadeInStudySection 0.2s ease;
+    }
+    .syllabus-modal__dialog {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 24px 60px rgba(10, 17, 24, 0.28);
+      overflow: hidden;
+      position: relative;
+    }
+    .syllabus-modal__header {
+      background: var(--color-slate);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .syllabus-modal__badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(197, 160, 89, 0.2);
+      color: var(--color-gold);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 0.22rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .syllabus-modal__title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .syllabus-modal__close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+    .syllabus-modal__close:hover {
+      background: var(--color-burgundy);
+    }
+    .syllabus-modal__body {
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+    .syllabus-modal__desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .syllabus-modal__switch-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-slate);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .syllabus-lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 520px) {
+      .syllabus-lang-grid {
+        grid-template-columns: 1fr;
+      }
+      .syllabus-modal__header,
+      .syllabus-modal__body {
+        padding: 1.25rem;
+      }
+    }
+    .syllabus-lang-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 1.1rem 1.15rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--color-border-dark);
+      background: var(--color-beige-warm);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .syllabus-lang-btn--available {
+      border-color: var(--color-burgundy);
+      background: #FFFDF9;
+      cursor: pointer;
+    }
+    .syllabus-lang-btn--available:hover {
+      transform: translateY(-2px);
+      background: #FFF5F3;
+      box-shadow: 0 8px 20px rgba(139, 30, 30, 0.14);
+    }
+    .syllabus-lang-btn--unavailable {
+      background: #F4F5F7;
+      border-color: #E2E8F0;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+    .syllabus-lang-btn__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.5rem;
+    }
+    .syllabus-lang-btn__name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-slate);
+    }
+    .syllabus-lang-btn--unavailable .syllabus-lang-btn__name {
+      color: #64748B;
+    }
+    .syllabus-lang-btn__status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      background: var(--color-burgundy);
+      color: #FFFFFF;
+    }
+    .syllabus-lang-btn--unavailable .syllabus-lang-btn__status {
+      background: #CBD5E1;
+      color: #475569;
+    }
+    .syllabus-lang-btn__sub {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.45;
+    }
+    .syllabus-lang-btn__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-burgundy);
+      margin-top: 0.25rem;
+    }
+    .syllabus-lang-btn--unavailable .syllabus-lang-btn__cta {
+      color: #64748B;
+    }
+    .syllabus-modal__note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      background: #FBF9F5;
+      border: 1px solid var(--color-border-subtle);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body class="study-page">
@@ -1885,53 +2157,105 @@
             </p>
           </div>
 
-          <!-- Official Syllabus Copies Grid -->
-          <div class="grid grid-3" style="gap: 2rem; margin-bottom: 3.5rem;">
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-slate); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                State Services
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">MPSC Rajyaseva Official Syllabus</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Official bilingual syllabus for Prelims (GS &amp; CSAT) and Mains (GS 1 to 4 &amp; Languages) with topicwise weightages.
+          <!-- Official Syllabus Copies Grid (Connected to Actual PDFs) -->
+          <div class="syllabus-grid">
+            <!-- Card 1: MPSC Rajyaseva Preliminary Examination Syllabus -->
+            <article class="card-bespoke syllabus-card" role="button" tabindex="0"
+              aria-label="View Syllabus for MPSC Rajyaseva Preliminary Examination Syllabus"
+              data-exam-title="MPSC Rajyaseva Preliminary Examination Syllabus"
+              data-exam-badge="State Services"
+              data-exam-desc="Bilingual official syllabus covering General Studies Paper I (200 Marks, 100 Questions) and CSAT Paper II (200 Marks, 80 Questions) across Current Events, History, Geography, Polity, Economy, Environment, and General Science."
+              data-pdf-en="syllabus/2026-04-16-0_43329118462858096.pdf"
+              data-pdf-mr="syllabus/2026-04-16-0_43329118462858096.pdf"
+              data-bilingual="true">
+              <div class="syllabus-card__top">
+                <span class="syllabus-card__badge">State Services</span>
+                <span class="syllabus-card__lang-pill syllabus-card__lang-pill--bilingual notranslate">English &amp; मराठी</span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem;">MPSC Rajyaseva Preliminary Examination Syllabus</h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+                Bilingual syllabus for General Studies Paper I (200 Marks, 100 Qs) and CSAT Paper II (200 Marks, 80 Qs) covering History, Geography, Polity, Economy, Environment &amp; Aptitude.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Bilingual PDF</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20Rajyaseva%20Official%20Syllabus." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Syllabus">Request Syllabus</span></span>
-                </a>
+              <div class="syllabus-card__footer">
+                <span class="syllabus-card__meta">4 Pages • Bilingual PDF</span>
+                <button type="button" class="btn btn--small btn--burgundy syllabus-view-btn">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Syllabus">View Syllabus</span></span>
+                </button>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-slate); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                Combine Group B
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">MPSC Combine Group B (PSI / STI / ASO) Syllabus</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Comprehensive joint preliminary exam syllabus and individual Mains paper syllabus for PSI, STI, and ASO cadres.
+            <!-- Card 2: MPSC Combine Group B & C Prelims & Mains Syllabus -->
+            <article class="card-bespoke syllabus-card" role="button" tabindex="0"
+              aria-label="View Syllabus for MPSC Combine Group B &amp; C Prelims &amp; Mains Syllabus"
+              data-exam-title="MPSC Combine Group B &amp; C (Prelims &amp; Mains) Syllabus"
+              data-exam-badge="Combine Group B &amp; C"
+              data-exam-desc="Topicwise syllabus for Maharashtra Non-Gazetted Combined Prelims (100 Marks, 100 Qs) and separate Group B &amp; Group C Mains Examinations (400 Marks across Paper 1 Marathi/English &amp; Paper 2 GS/Aptitude), plus PSI Physical &amp; Interview details."
+              data-pdf-en="syllabus/Combine_Group_B_C_English.pdf"
+              data-pdf-mr="syllabus/2026-06-17-0.44948092441341014.pdf"
+              data-bilingual="false">
+              <div class="syllabus-card__top">
+                <span class="syllabus-card__badge">Combine Group B &amp; C</span>
+                <span class="syllabus-card__lang-pill syllabus-card__lang-pill--bilingual notranslate">English &amp; मराठी</span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem;">MPSC Combine Group B &amp; C (Prelims &amp; Mains) Syllabus</h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+                Topicwise syllabus for Combined Prelims (100 Marks) and Group B &amp; Group C Mains (400 Marks across Languages &amp; GS/Aptitude), including PSI physical and interview stages.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Bilingual PDF</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20Combine%20Group%20B%20Syllabus." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Syllabus">Request Syllabus</span></span>
-                </a>
+              <div class="syllabus-card__footer">
+                <span class="syllabus-card__meta">Prelims &amp; Mains Syllabus • EN &amp; MR</span>
+                <button type="button" class="btn btn--small btn--burgundy syllabus-view-btn">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Syllabus">View Syllabus</span></span>
+                </button>
               </div>
             </article>
 
-            <article class="card-bespoke" style="padding: 2rem; background: #fff; display: flex; flex-direction: column;">
-              <span style="background: var(--color-slate); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 4px; width: fit-content; margin-bottom: 1rem;">
-                UPSC CSE
-              </span>
-              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.5rem;">UPSC Civil Services Examination (CSE) Syllabus</h3>
-              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
-                Complete syllabus decomposition for IAS/IPS/IFS preparation covering Prelims, Mains GS 1-4, Essay, and Optional subjects.
+            <!-- Card 3: Maharashtra Group-B Non-Gazetted Examination Scheme -->
+            <article class="card-bespoke syllabus-card" role="button" tabindex="0"
+              aria-label="View Syllabus for Maharashtra Group-B (Non-Gazetted) Examination Scheme"
+              data-exam-title="Maharashtra Group-B (Non-Gazetted) Examination Scheme"
+              data-exam-badge="Combine Group B"
+              data-exam-desc="Official revised Group-B examination scheme (Oct 2024) for ASO, STI, PSI, and Sub-Registrar Grade-1 covering pay scales, age limits, PSI physical standards (100M) &amp; interview (40M), negative marking (1/4th), and merit rules."
+              data-pdf-en="syllabus/Group_B_Scheme_English.pdf"
+              data-pdf-mr="syllabus/2026-06-17-0.2671305968090084.pdf"
+              data-bilingual="false">
+              <div class="syllabus-card__top">
+                <span class="syllabus-card__badge">Combine Group B</span>
+                <span class="syllabus-card__lang-pill syllabus-card__lang-pill--bilingual notranslate">English &amp; मराठी</span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem;">Maharashtra Group-B (Non-Gazetted) Examination Scheme</h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+                Official revised scheme for ASO, STI, PSI, and Sub-Registrar Grade-1 detailing cadre eligibility, PSI ground test &amp; interview structure, exam centers, and selection criteria.
               </p>
-              <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Official UPSC Copy</span>
-                <a href="https://wa.me/917887878001?text=Hello%20Lakshya%20Academy%2C%20please%20share%20UPSC%20CSE%20Syllabus." target="_blank" class="btn btn--small btn--burgundy">
-                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="Request Syllabus">Request Syllabus</span></span>
-                </a>
+              <div class="syllabus-card__footer">
+                <span class="syllabus-card__meta">Revised Scheme • EN &amp; MR PDFs</span>
+                <button type="button" class="btn btn--small btn--burgundy syllabus-view-btn">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Syllabus">View Syllabus</span></span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4: Maharashtra Group-C Services Examination Scheme -->
+            <article class="card-bespoke syllabus-card" role="button" tabindex="0"
+              aria-label="View Syllabus for Maharashtra Group-C Services Examination Scheme"
+              data-exam-title="Maharashtra Group-C Services Examination Scheme"
+              data-exam-badge="Combine Group C"
+              data-exam-desc="Official revised Group-C scheme (May 2026) covering Industry Inspector, Excise SI, Technical Assistant, Tax Assistant, Clerk-Typist, and AMVI with Prelims (100M), Mains (400M / AMVI 300M), typing &amp; physical criteria, and merit process."
+              data-pdf-en="syllabus/Group_C_Scheme_English.pdf"
+              data-pdf-mr="syllabus/2026-06-17-0.9373033867365388.pdf"
+              data-bilingual="false">
+              <div class="syllabus-card__top">
+                <span class="syllabus-card__badge">Combine Group C</span>
+                <span class="syllabus-card__lang-pill syllabus-card__lang-pill--bilingual notranslate">English &amp; मराठी</span>
+              </div>
+              <h3 class="h4" style="color: var(--color-slate); margin-bottom: 0.6rem;">Maharashtra Group-C Services Examination Scheme</h3>
+              <p class="txt-tiny" style="color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+                Official revised scheme (May 2026) for Industry Inspector, Excise SI, Tax Assistant, Clerk-Typist, and AMVI detailing Prelims, Mains, typing requirements, and percentile norms.
+              </p>
+              <div class="syllabus-card__footer">
+                <span class="syllabus-card__meta">Revised May 2026 • EN &amp; MR PDFs</span>
+                <button type="button" class="btn btn--small btn--burgundy syllabus-view-btn">
+                  <span class="btn__txt"><span class="btn__txt-inner" data-txt="View Syllabus">View Syllabus</span></span>
+                </button>
               </div>
             </article>
           </div>
@@ -2648,5 +2972,178 @@
       </a>
     </div>
   </aside>
+
+  <!-- Syllabus Language Selection Modal -->
+  <div class="syllabus-modal" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="syllabusModalTitle" aria-hidden="true">
+    <div class="syllabus-modal__dialog">
+      <div class="syllabus-modal__header">
+        <div>
+          <span class="syllabus-modal__badge" id="syllabusModalBadge">State Services</span>
+          <h3 class="syllabus-modal__title" id="syllabusModalTitle">MPSC Rajyaseva Syllabus</h3>
+        </div>
+        <button type="button" class="syllabus-modal__close" id="syllabusModalClose" aria-label="Close syllabus language selector">&times;</button>
+      </div>
+      <div class="syllabus-modal__body">
+        <p class="syllabus-modal__desc" id="syllabusModalDesc"></p>
+        <span class="syllabus-modal__switch-label" id="syllabusModalSwitchLabel">Choose Syllabus Language / अभ्यासक्रमाची भाषा निवडा</span>
+        <div class="syllabus-lang-grid" id="syllabusModalLangGrid"></div>
+        <div class="syllabus-modal__note" id="syllabusModalNote" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const modal = document.getElementById('syllabusModal');
+      const modalBadge = document.getElementById('syllabusModalBadge');
+      const modalTitle = document.getElementById('syllabusModalTitle');
+      const modalDesc = document.getElementById('syllabusModalDesc');
+      const modalLangGrid = document.getElementById('syllabusModalLangGrid');
+      const modalNote = document.getElementById('syllabusModalNote');
+      const closeBtn = document.getElementById('syllabusModalClose');
+      const syllabusCards = document.querySelectorAll('.syllabus-card');
+      let lastTrigger = null;
+
+      if (!modal || !syllabusCards.length) return;
+
+      function createLangOption({ langLabel, badgeText, subtitle, pdfUrl, ctaText, unavailableText }) {
+        if (pdfUrl) {
+          const link = document.createElement('a');
+          link.href = pdfUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'syllabus-lang-btn syllabus-lang-btn--available';
+          link.setAttribute('aria-label', 'Open ' + langLabel + ' syllabus PDF in a new tab');
+          link.innerHTML =
+            '<div class="syllabus-lang-btn__head">' +
+              '<span class="syllabus-lang-btn__name notranslate">' + langLabel + '</span>' +
+              '<span class="syllabus-lang-btn__status">' + badgeText + '</span>' +
+            '</div>' +
+            '<span class="syllabus-lang-btn__sub">' + subtitle + '</span>' +
+            '<span class="syllabus-lang-btn__cta">' + ctaText + ' <span aria-hidden="true">&#8599;</span></span>';
+          return link;
+        } else {
+          const box = document.createElement('div');
+          box.className = 'syllabus-lang-btn syllabus-lang-btn--unavailable';
+          box.setAttribute('role', 'status');
+          box.setAttribute('aria-disabled', 'true');
+          box.innerHTML =
+            '<div class="syllabus-lang-btn__head">' +
+              '<span class="syllabus-lang-btn__name notranslate">' + langLabel + '</span>' +
+              '<span class="syllabus-lang-btn__status">Unavailable</span>' +
+            '</div>' +
+            '<span class="syllabus-lang-btn__sub">' + unavailableText + '</span>' +
+            '<span class="syllabus-lang-btn__cta">Document Unavailable</span>';
+          return box;
+        }
+      }
+
+      function openModal(card) {
+        lastTrigger = card;
+        const badgeEl = card.querySelector('.syllabus-card__badge');
+        const titleEl = card.querySelector('h3');
+        const descEl = card.querySelector('p');
+        const badge = (badgeEl ? badgeEl.textContent.trim() : '') || card.getAttribute('data-exam-badge') || '';
+        const title = (titleEl ? titleEl.textContent.trim() : '') || card.getAttribute('data-exam-title') || '';
+        const desc = (descEl ? descEl.textContent.trim() : '') || card.getAttribute('data-exam-desc') || '';
+        const pdfEn = (card.getAttribute('data-pdf-en') || '').trim();
+        const pdfMr = (card.getAttribute('data-pdf-mr') || '').trim();
+        const isBilingual = card.getAttribute('data-bilingual') === 'true';
+
+        modalBadge.textContent = badge;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalLangGrid.innerHTML = '';
+
+        const enOption = createLangOption({
+          langLabel: 'English',
+          badgeText: isBilingual ? 'Bilingual PDF' : 'Available',
+          subtitle: isBilingual
+            ? 'Combined English & Marathi syllabus PDF'
+            : 'Official English syllabus PDF document',
+          pdfUrl: pdfEn,
+          ctaText: 'Open English PDF',
+          unavailableText: 'English version of this document is unavailable.'
+        });
+
+        const mrOption = createLangOption({
+          langLabel: 'मराठी',
+          badgeText: isBilingual ? 'द्विभाषिक PDF' : 'उपलब्ध',
+          subtitle: isBilingual
+            ? 'इंग्रजी आणि मराठी संयुक्त अभ्यासक्रम PDF'
+            : 'अधिकृत मराठी अभ्यासक्रम व परीक्षा योजना PDF',
+          pdfUrl: pdfMr,
+          ctaText: 'मराठी PDF उघडा',
+          unavailableText: 'या दस्तऐवजाची मराठी प्रत उपलब्ध नाही.'
+        });
+
+        modalLangGrid.appendChild(enOption);
+        modalLangGrid.appendChild(mrOption);
+
+        if (!pdfEn || !pdfMr) {
+          const missingLang = !pdfEn ? 'English' : 'मराठी';
+          const availableLang = pdfEn ? 'English' : 'मराठी';
+          modalNote.style.display = 'block';
+          modalNote.textContent =
+            'Note: The ' + missingLang + ' version of this syllabus PDF is not available in the archive. Please select ' + availableLang + ' to open the official PDF in a new tab.';
+        } else if (isBilingual) {
+          modalNote.style.display = 'block';
+          modalNote.textContent =
+            'This official syllabus PDF includes both English and Marathi content side-by-side in a single document.';
+        } else {
+          modalNote.style.display = 'block';
+          modalNote.textContent =
+            'Both English and मराठी PDF documents are available. Select your preferred language above to open it in a new browser tab.';
+        }
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      syllabusCards.forEach(function(card) {
+        card.addEventListener('click', function(e) {
+          e.preventDefault();
+          openModal(card);
+        });
+        card.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card);
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeModal();
+        });
+      }
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
