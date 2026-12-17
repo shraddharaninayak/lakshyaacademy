@@ -489,11 +489,18 @@ function initSmoothAnchorScroll() {
       const hashPart = parts[1];
       if (!hashPart) return;
 
-      const currentPath = window.location.pathname.replace(/\.html$/, '').replace(/^\//, '');
-      const targetPath = pathPart.replace(/\.html$/, '').replace(/^\//, '');
+      const normCurrent = () => {
+        let p = window.location.pathname.replace(/\.html$/, '');
+        if (window.location.protocol === 'file:' || p.includes('/pages/')) {
+          p = p.split('/').pop() || '';
+        }
+        return p.replace(/^\//, '').replace(/^index$/, '');
+      };
+      const currentPath = normCurrent();
+      const targetPath = pathPart.replace(/^\/pages\//, '').replace(/^\//, '').replace(/\.html$/, '').replace(/^index$/, '');
 
       // Check if target is on current page
-      const isCurrent = pathPart === '' || targetPath === currentPath || window.location.pathname.endsWith(pathPart);
+      const isCurrent = pathPart === '' || targetPath === currentPath;
       if (isCurrent) {
         // If on study-material and target is a study category, let study router handle it
         if ((window.location.pathname.includes('study-material') || document.getElementById('study-content-top')) &&
@@ -666,12 +673,13 @@ function initHeroBannerSlider() {
    -------------------------------------------------------------------------- */
 function initCleanUrlRouter() {
   const currentPath = window.location.pathname;
+  const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-  // Clean up URL bar if pathname currently ends with .html
-  if (currentPath.endsWith('.html')) {
-    let cleanPath = currentPath.replace(/\.html$/, '');
+  // Clean up URL bar on deployed hosts; keep /pages/*.html intact on local static/Live Server so F5 & sibling links work
+  if (window.location.protocol !== 'file:' && !(isLocalHost && currentPath.startsWith('/pages/')) && (currentPath.endsWith('.html') || currentPath.startsWith('/pages/'))) {
+    let cleanPath = currentPath.replace(/^\/pages(?=\/)/, '').replace(/\.html$/, '');
     if (cleanPath.endsWith('/index')) cleanPath = cleanPath.replace(/\/index$/, '/');
-    if (cleanPath === '') cleanPath = '/';
+    if (cleanPath === '' || cleanPath === '/pages') cleanPath = '/';
     try {
       window.history.replaceState(null, '', cleanPath + window.location.hash + window.location.search);
     } catch (e) {
@@ -679,24 +687,32 @@ function initCleanUrlRouter() {
     }
   }
 
-  // Handle file:// protocol local preview fallback transparently
+  // Handle file:// protocol local preview fallback transparently (HTML files live inside /pages/)
   if (window.location.protocol === 'file:') {
     document.querySelectorAll('a[href]').forEach(link => {
       const rawHref = link.getAttribute('href');
-      if (!rawHref || rawHref.startsWith('http') || rawHref.startsWith('tel:') || rawHref.startsWith('mailto:') || rawHref.startsWith('#')) return;
+      if (
+        !rawHref ||
+        rawHref.startsWith('http') ||
+        rawHref.startsWith('tel:') ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('#') ||
+        rawHref.startsWith('javascript:') ||
+        rawHref.startsWith('../') ||
+        /\.pdf([#?]|$)/i.test(rawHref)
+      ) return;
 
       link.addEventListener('click', (e) => {
         let targetHref = link.getAttribute('href');
         if (!targetHref) return;
 
         e.preventDefault();
-        let targetFile = targetHref;
-        if (targetHref === '/' || targetHref === '') targetFile = 'index.html';
-        else if (!targetHref.endsWith('.html') && !targetHref.includes('.html#')) {
-          const parts = targetHref.split('#');
-          targetFile = parts[0] + '.html' + (parts[1] ? '#' + parts[1] : '');
-        }
-        window.location.href = targetFile;
+        const parts = targetHref.split('#');
+        let slug = parts[0].replace(/^\/pages\//, '').replace(/^\//, '');
+        const hash = parts[1] ? '#' + parts[1] : '';
+        if (slug === '' || slug === 'index' || slug === 'index.html') slug = 'index.html';
+        else if (!slug.endsWith('.html')) slug = slug + '.html';
+        window.location.href = slug + hash;
       });
     });
   }
@@ -1133,7 +1149,7 @@ function initStudyMaterialRouting() {
     const rawHref = link.getAttribute('href') || '';
     if (rawHref.includes('#')) {
       const parts = rawHref.split('#');
-      const targetPath = parts[0].replace(/\.html$/, '').replace(/^\//, '');
+      const targetPath = parts[0].replace(/^\/pages\//, '').replace(/\.html$/, '').replace(/^\//, '');
       const targetHash = parts[1].toLowerCase().trim();
 
       const isCurrentPage = (
