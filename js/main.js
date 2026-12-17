@@ -491,13 +491,13 @@ function initSmoothAnchorScroll() {
 
       const normCurrent = () => {
         let p = window.location.pathname.replace(/\.html$/, '');
-        if (window.location.protocol === 'file:' || p.includes('/pages/')) {
+        if (window.location.protocol === 'file:') {
           p = p.split('/').pop() || '';
         }
         return p.replace(/^\//, '').replace(/^index$/, '');
       };
       const currentPath = normCurrent();
-      const targetPath = pathPart.replace(/^\/pages\//, '').replace(/^\//, '').replace(/\.html$/, '').replace(/^index$/, '');
+      const targetPath = pathPart.replace(/^\//, '').replace(/\.html$/, '').replace(/^index$/, '');
 
       // Check if target is on current page
       const isCurrent = pathPart === '' || targetPath === currentPath;
@@ -675,11 +675,11 @@ function initCleanUrlRouter() {
   const currentPath = window.location.pathname;
   const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-  // Clean up URL bar on deployed hosts; keep /pages/*.html intact on local static/Live Server so F5 & sibling links work
-  if (window.location.protocol !== 'file:' && !(isLocalHost && currentPath.startsWith('/pages/')) && (currentPath.endsWith('.html') || currentPath.startsWith('/pages/'))) {
-    let cleanPath = currentPath.replace(/^\/pages(?=\/)/, '').replace(/\.html$/, '');
+  // Clean up URL bar if pathname ends with .html on deployed hosts (skip localhost so Live Server F5 refresh works)
+  if (window.location.protocol !== 'file:' && !isLocalHost && currentPath.endsWith('.html')) {
+    let cleanPath = currentPath.replace(/\.html$/, '');
     if (cleanPath.endsWith('/index')) cleanPath = cleanPath.replace(/\/index$/, '/');
-    if (cleanPath === '' || cleanPath === '/pages') cleanPath = '/';
+    if (cleanPath === '') cleanPath = '/';
     try {
       window.history.replaceState(null, '', cleanPath + window.location.hash + window.location.search);
     } catch (e) {
@@ -687,7 +687,7 @@ function initCleanUrlRouter() {
     }
   }
 
-  // Handle file:// protocol local preview fallback transparently (HTML files live inside /pages/)
+  // Handle file:// protocol local preview fallback transparently
   if (window.location.protocol === 'file:') {
     document.querySelectorAll('a[href]').forEach(link => {
       const rawHref = link.getAttribute('href');
@@ -698,7 +698,6 @@ function initCleanUrlRouter() {
         rawHref.startsWith('mailto:') ||
         rawHref.startsWith('#') ||
         rawHref.startsWith('javascript:') ||
-        rawHref.startsWith('../') ||
         /\.pdf([#?]|$)/i.test(rawHref)
       ) return;
 
@@ -708,7 +707,7 @@ function initCleanUrlRouter() {
 
         e.preventDefault();
         const parts = targetHref.split('#');
-        let slug = parts[0].replace(/^\/pages\//, '').replace(/^\//, '');
+        let slug = parts[0].replace(/^\//, '');
         const hash = parts[1] ? '#' + parts[1] : '';
         if (slug === '' || slug === 'index' || slug === 'index.html') slug = 'index.html';
         else if (!slug.endsWith('.html')) slug = slug + '.html';
@@ -1149,7 +1148,7 @@ function initStudyMaterialRouting() {
     const rawHref = link.getAttribute('href') || '';
     if (rawHref.includes('#')) {
       const parts = rawHref.split('#');
-      const targetPath = parts[0].replace(/^\/pages\//, '').replace(/\.html$/, '').replace(/^\//, '');
+      const targetPath = parts[0].replace(/\.html$/, '').replace(/^\//, '');
       const targetHash = parts[1].toLowerCase().trim();
 
       const isCurrentPage = (
