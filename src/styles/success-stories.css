@@ -1,0 +1,26 @@
+/* Extracted and scoped from success-stories.html */
+
+.success-stories-page .alumni-avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+    .success-stories-page .alumni-avatar-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold);
+    }
+    .success-stories-page .quote-slide-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold);
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }

@@ -1,0 +1,472 @@
+/* ==========================================================================
+   THE LAKSHYA CAREER ACADEMY — EDITORIAL DESIGN SYSTEM
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+  /* Brand Colorways */
+  --color-burgundy: #8B1E1E;
+  --color-primary-burgundy: #8B1E1E;
+  --color-burgundy-dark: #661212;
+  --color-burgundy-light: #A32828;
+  --color-burgundy-glow: rgba(139, 30, 30, 0.12);
+
+  --color-black: #0A1118;
+  --color-slate: #0D1B2A;
+  --color-slate-card: #142233;
+  --color-slate-light: #1E2D3D;
+
+  --color-beige: #F4EFE6;
+  --color-beige-warm: #FBF9F5;
+  --color-dark-beige: #EBE3D5;
+  --color-light-orange: #F5EAE0;
+  --color-light-sand: #FAF6F0;
+
+  --color-gold: #C5A059;
+  --color-gold-hover: #D8B46E;
+  --color-gold-muted: rgba(197, 160, 89, 0.15);
+
+  --color-text-dark: #121820;
+  --color-text-muted: #5C6773;
+  --color-text-subtle: #87929E;
+  --color-text-light: #FFFFFF;
+  --color-text-light-muted: rgba(255, 255, 255, 0.75);
+
+  --color-border-dark: rgba(18, 24, 32, 0.12);
+  --color-border-subtle: rgba(18, 24, 32, 0.08);
+  --color-border-light: rgba(255, 255, 255, 0.15);
+
+  /* Typography Stacks (Poppins Global Typography) */
+  --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+
+  /* Aliases for full backwards compatibility across component CSS */
+  --font-display: var(--font-heading);
+  --font-serif: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-heading-cap: var(--font-heading);
+  --font-script: var(--font-body);
+
+  /* Transitions & Easing */
+  --ease-lionheart: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 0.25s;
+  --duration-medium: 0.5s;
+  --duration-slow: 0.85s;
+
+  /* Layout Spacing */
+  --container-max: 1400px;
+  --container-large: 1280px;
+  --container-medium: 1040px;
+  --container-small: 840px;
+
+  --header-bar-height: 0px;
+  --header-main-height: 80px;
+  --header-total-height: 80px;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+[id] {
+  scroll-margin-top: 110px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+  background-color: var(--color-beige-warm);
+  line-height: 1.65;
+  font-weight: 400;
+  position: relative;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+img, picture, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-lionheart);
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+button, .btn, .button, .nav-link, .menu-link, .menu-trigger {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ==========================================================================
+   COLORWAY UTILITIES (Exact Color Blocks)
+   ========================================================================== */
+.bg-colorway-black {
+  background-color: var(--color-black) !important;
+  color: var(--color-text-light) !important;
+}
+
+.bg-colorway-slate {
+  background-color: var(--color-slate) !important;
+  color: var(--color-text-light) !important;
+}
+
+.bg-colorway-burgundy {
+  background-color: var(--color-burgundy) !important;
+  color: var(--color-text-light) !important;
+}
+
+.bg-colorway-beige {
+  background-color: var(--color-beige) !important;
+  color: var(--color-text-dark) !important;
+}
+
+.bg-colorway-dark-beige {
+  background-color: var(--color-dark-beige) !important;
+  color: var(--color-text-dark) !important;
+}
+
+.bg-colorway-light-orange {
+  background-color: var(--color-light-orange) !important;
+  color: var(--color-text-dark) !important;
+}
+
+.bg-colorway-white {
+  background-color: #FFFFFF !important;
+  color: var(--color-text-dark) !important;
+}
+
+.txt-colorway-light {
+  color: var(--color-text-light) !important;
+}
+
+.txt-colorway-gold {
+  color: var(--color-gold) !important;
+}
+
+.txt-colorway-burgundy {
+  color: var(--color-burgundy) !important;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY HIERARCHY (Poppins Headings & Body)
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  color: inherit;
+  letter-spacing: -0.015em;
+}
+
+h1, .h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+h2, .h2 {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+h3, .h3 {
+  font-size: clamp(1.6rem, 2.75vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h4, .h4 {
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h5, .h5 {
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+h6, .h6 {
+  font-size: 1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Eyebrows & Supporting Text */
+.txt-script {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  display: block;
+  color: var(--color-gold);
+}
+
+.txt-tiny {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.txt-uppercase-cap {
+  font-family: var(--font-heading);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.txt-center {
+  text-align: center;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   CONTAINER & SECTION PADDING SYSTEM
+   ========================================================================== */
+.section {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.section--large {
+  max-width: var(--container-large);
+}
+
+.section--medium {
+  max-width: var(--container-medium);
+}
+
+.section--small {
+  max-width: var(--container-small);
+}
+
+.pv-large {
+  padding-top: clamp(4.5rem, 8vw, 8rem);
+  padding-bottom: clamp(4.5rem, 8vw, 8rem);
+}
+
+.pv-medium {
+  padding-top: clamp(3rem, 5vw, 5rem);
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.pv-small {
+  padding-top: clamp(2rem, 3.5vw, 3.5rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.pv-tiny {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.mb-medium {
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.mt-small {
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.hide-overflow {
+  overflow: hidden;
+}
+
+.page-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE GRID SYSTEM (.grid, .grid-1, .grid-2, .grid-3, .grid-4)
+   ========================================================================== */
+.grid {
+  display: grid;
+  width: 100%;
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.grid-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1080px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gap-tiny   { gap: 0.75rem; }
+.gap-small  { gap: 1.25rem; }
+.gap-medium { gap: 2rem; }
+.gap-large  { gap: 3rem; }
+/* ==========================================================================
+   POPPINS GLOBAL TYPOGRAPHY SETTINGS
+   ========================================================================== */
+html, body {
+  font-family: var(--font-body);
+}
+
+/* Main Headings: Poppins Bold (700) */
+h1, .h1,
+h2, .h2,
+.page-banner__title,
+.flagship-banner__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Section Headings: Poppins SemiBold (600) */
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6,
+.section-title,
+.card-bespoke__title,
+.course-card__title,
+.class-note-title,
+.story-card__title,
+.school-book-title,
+.ncert-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* Subheadings: Poppins Medium (500) */
+.lead,
+.subheading,
+.section-subtitle,
+.flagship-banner__txt-col,
+.card-bespoke__subtitle,
+.course-card__subtitle,
+.sub-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Body Text & Descriptions: Poppins Regular (400) */
+body, p, li,
+.desc,
+.description,
+.card-bespoke__desc,
+.class-note-desc,
+.testimonial-card__text {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Navigation Menu: Poppins Medium (500) */
+.main-menu__nav a,
+.nav-link,
+.nav-link-subtle,
+.nav-dropdown a,
+.dropdown-link,
+.main-menu__link,
+.main-menu__sublink,
+.menu-item-link,
+.menu-link,
+.menu-trigger {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+}
+
+/* Buttons and Labels: Poppins SemiBold (600) */
+button,
+.btn,
+.button,
+.btn__txt,
+.btn__txt-inner,
+.class-note-pill-btn,
+.magazine-action-btn,
+.course-tab-btn,
+.badge,
+.pill,
+.card-bespoke__badge,
+.class-note-badge,
+.class-note-edition-pill,
+label,
+.form-label,
+.txt-uppercase-cap,
+.txt-script {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
