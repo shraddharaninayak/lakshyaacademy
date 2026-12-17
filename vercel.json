@@ -1,29 +1,37 @@
 {
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/class-material", "destination": "/class-material.html" },
+    { "source": "/study-material", "destination": "/study-material.html" },
+    { "source": "/course-upsc", "destination": "/study-material.html" },
+    { "source": "/class-notes", "destination": "/class-notes.html" },
+    { "source": "/class-magazine", "destination": "/class-magazine.html" },
+    { "source": "/test-series", "destination": "/test-series.html" }
+  ],
+  "headers": [
     {
-      "source": "/class-material",
-      "destination": "/class-material.html"
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
-      "source": "/study-material",
-      "destination": "/study-material.html"
-    },
-    {
-      "source": "/course-upsc",
-      "destination": "/study-material.html"
-    },
-    {
-      "source": "/class-notes",
-      "destination": "/class-notes.html"
-    },
-    {
-      "source": "/class-magazine",
-      "destination": "/class-magazine.html"
-    },
-    {
-      "source": "/test-series",
-      "destination": "/test-series.html"
+      "source": "/(assets|css|js|fonts|Website|syllabus)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,11 @@
+# Robots configuration for Lakshya Career Academy
+# Note: Temporary preview domain (lakshyaacademy.vercel.app) is excluded from search
+# results via host-specific X-Robots-Tag HTTP headers in vercel.json and the <head>
+# meta-robots guard so this file can remain ready for the official custom domain.
+# After connecting the official domain, update the Sitemap URL below to your official domain.
+
+User-agent: *
+Allow: /
+Disallow: /Website/
+
+Sitemap: https://lakshyaacademy.vercel.app/sitemap.xml

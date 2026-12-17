@@ -390,7 +390,7 @@ function initStorySlider() {
    -------------------------------------------------------------------------- */
 function initPopovers() {
   const popoverTriggers = document.querySelectorAll('[href="#popover-start-your-journey"], [data-popover-target="start-your-journey"], [data-open-enquiry]');
-  const popover = document.querySelector('#popover-start-your-journey, .enquiry-drawer');
+  const popover = document.querySelector('#popover-start-your-journey.popover, .enquiry-drawer');
   const popoverOverlay = document.querySelector('.popover__overlay, .mobile-drawer__overlay');
 
   if (!popover) return;
