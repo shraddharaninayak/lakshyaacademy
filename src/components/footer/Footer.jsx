@@ -246,7 +246,21 @@ export default function Footer() {
           </div>
 
           <div className="footer__bottom">
-            <p>&copy; 2026 The Lakshya Career Academy. All Rights Reserved.</p>
+            <p className="footer__bottom-text">
+              <span>&copy; 2026 The Lakshya Career Academy. All Rights Reserved.</span>
+              <span className="footer__bottom-divider" aria-hidden="true">|</span>
+              <span className="footer__credit">
+                Designed &amp; Developed by{' '}
+                <a
+                  href="https://www.thebootstack.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer__credit-link"
+                >
+                  Bootstack
+                </a>
+              </span>
+            </p>
           </div>
         </div>
       </div>

@@ -2899,6 +2899,32 @@
   text-align: center;
 }
 
+.footer__bottom-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  line-height: 1.6;
+}
+
+.footer__bottom-divider {
+  color: rgba(13, 27, 42, 0.3);
+}
+
+.footer__credit-link {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-lionheart);
+}
+
+.footer__credit-link:hover,
+.footer__credit-link:focus-visible {
+  color: var(--color-burgundy-dark);
+}
+
 @media (max-width: 1080px) {
   .footer__grid {
     grid-template-columns: repeat(2, 1fr);
