@@ -1,4 +1,5 @@
 import React from 'react';
+import '../../styles/app-promo.css';
 
 export default function AppPromoBanner({ marginTop }) {
   return (

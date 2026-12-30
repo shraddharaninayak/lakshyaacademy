@@ -2,6 +2,7 @@ import React from 'react';
 import '../styles/class-material.css';
 import MainLayout from '../layouts/MainLayout';
 import { MaterialOrderSection } from '../components/sections/CourseConsultationSection';
+import AppPromoBanner from '../components/common/AppPromoBanner';
 
 export default function ClassMagazine() {
   return (
@@ -94,6 +95,10 @@ In-Depth Editorial Analysis
           </div>
         </div>
       </section>
+
+      <div className="section section--large" style={{ marginBottom: '3.5rem' }}>
+        <AppPromoBanner />
+      </div>
 
       <MaterialOrderSection
         title="Order Class Material & Test Series"
